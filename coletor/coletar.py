@@ -260,8 +260,28 @@ def ga4_trafego():
 
 
 # ---------------------------------------------------------------- Instagram
+_META_IDS = None
+def meta_ids():
+    """Descobre a Página e o Instagram ligados ao token (se IG_CONTA/FB_PAGINA não vierem)."""
+    global _META_IDS
+    if _META_IDS is None:
+        _META_IDS = (os.getenv("FB_PAGINA"), os.getenv("IG_CONTA"))
+        token = os.getenv("META_TOKEN")
+        if token and not all(_META_IDS):
+            d = requests.get("https://graph.facebook.com/v21.0/me/accounts", params={
+                "access_token": token, "fields": "id,name,instagram_business_account"},
+                timeout=60).json()
+            for pg in d.get("data", []):
+                ig = (pg.get("instagram_business_account") or {}).get("id")
+                _META_IDS = (_META_IDS[0] or pg["id"], _META_IDS[1] or ig)
+                log(f"Meta: página {pg.get('name')} encontrada")
+                if ig:
+                    break
+    return _META_IDS
+
+
 def instagram():
-    token, conta = os.getenv("META_TOKEN"), os.getenv("IG_CONTA")
+    token, conta = os.getenv("META_TOKEN"), meta_ids()[1]
     if not (token and conta):
         log("Instagram sem credenciais (IG_CONTA) — pulando")
         return None
@@ -330,7 +350,7 @@ def shopify_sessoes():
 
 # ---------------------------------------------------------------- Facebook (Página)
 def facebook():
-    token, pagina = os.getenv("META_TOKEN"), os.getenv("FB_PAGINA")
+    token, pagina = os.getenv("META_TOKEN"), meta_ids()[0]
     if not (token and pagina):
         log("Facebook sem credenciais (FB_PAGINA) — pulando")
         return None
