@@ -50,7 +50,13 @@ def shopify_token():
             "client_id": os.getenv("SHOPIFY_CLIENT_ID"),
             "client_secret": os.getenv("SHOPIFY_CLIENT_SECRET")}, timeout=60)
         if not r.ok:
-            log(f"Shopify recusou o token ({r.status_code}): {r.text[:300]}")
+            import re as _re
+            t = _re.search(r"<title>(.*?)</title>", r.text, _re.S)
+            cid, sec = os.getenv("SHOPIFY_CLIENT_ID"), os.getenv("SHOPIFY_CLIENT_SECRET")
+            log(f"Shopify recusou o token ({r.status_code}): {(t.group(1).strip() if t else r.text[:300])} | "
+                f"loja termina em myshopify.com={loja.strip().endswith('.myshopify.com')} "
+                f"espacos loja/id/secret={loja!=loja.strip()}/{cid!=cid.strip()}/{sec!=sec.strip()} "
+                f"tamanho id/secret={len(cid.strip())}/{len(sec.strip())} secret_prefixo={sec.strip()[:6]=='shpss_'}")
         r.raise_for_status()
         _TOKEN_SHOPIFY = r.json()["access_token"]
     return _TOKEN_SHOPIFY
