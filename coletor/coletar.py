@@ -49,6 +49,8 @@ def shopify_token():
             "grant_type": "client_credentials",
             "client_id": os.getenv("SHOPIFY_CLIENT_ID"),
             "client_secret": os.getenv("SHOPIFY_CLIENT_SECRET")}, timeout=60)
+        if not r.ok:
+            log(f"Shopify recusou o token ({r.status_code}): {r.text[:300]}")
         r.raise_for_status()
         _TOKEN_SHOPIFY = r.json()["access_token"]
     return _TOKEN_SHOPIFY
