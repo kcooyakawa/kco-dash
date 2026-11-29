@@ -430,8 +430,30 @@ def youtube():
 
 
 # ---------------------------------------------------------------- TikTok (Display API)
+TT_ARQ = os.path.join(os.path.dirname(__file__), "..", "tiktok", "token.json")
+def descriptografar(env: dict, senha: str) -> bytes:
+    import base64
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+    d = lambda s: base64.b64decode(s)
+    chave = PBKDF2HMAC(hashes.SHA256(), 32, d(env["sal"]), 200_000).derive(senha.encode())
+    return AESGCM(chave).decrypt(d(env["iv"]), d(env["dados"]), None)
+
+def tt_token_ler():
+    if os.getenv("TIKTOK_REFRESH_TOKEN"):
+        return os.getenv("TIKTOK_REFRESH_TOKEN")
+    if os.path.exists(TT_ARQ) and os.getenv("DASH_SENHA"):
+        return descriptografar(json.load(open(TT_ARQ)), os.getenv("DASH_SENHA")).decode()
+    return None
+
+def tt_token_salvar(rt):
+    if rt and os.getenv("DASH_SENHA"):
+        json.dump(criptografar(rt.encode(), os.getenv("DASH_SENHA")), open(TT_ARQ, "w"))
+
+
 def tiktok():
-    ck, cs, rt = os.getenv("TIKTOK_CLIENT_KEY"), os.getenv("TIKTOK_CLIENT_SECRET"), os.getenv("TIKTOK_REFRESH_TOKEN")
+    ck, cs, rt = os.getenv("TIKTOK_CLIENT_KEY"), os.getenv("TIKTOK_CLIENT_SECRET"), tt_token_ler()
     if not (ck and cs and rt):
         log("TikTok sem credenciais — pulando")
         return None
@@ -439,6 +461,7 @@ def tiktok():
         "grant_type": "refresh_token", "refresh_token": rt}, timeout=60).json()
     if "access_token" not in t:
         raise RuntimeError(t)
+    tt_token_salvar(t.get("refresh_token"))
     h = {"Authorization": f"Bearer {t['access_token']}"}
     u = requests.get("https://open.tiktokapis.com/v2/user/info/", headers=h, params={
         "fields": "display_name,follower_count,likes_count,video_count"}, timeout=60).json()

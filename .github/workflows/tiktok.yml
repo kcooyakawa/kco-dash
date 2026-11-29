@@ -1,0 +1,43 @@
+name: Conectar TikTok
+on:
+  workflow_dispatch:
+    inputs:
+      codigo:
+        description: "Código que apareceu na página depois de autorizar o TikTok"
+        required: true
+permissions:
+  contents: write
+  actions: write
+jobs:
+  conectar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Trocar código pelo token
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          DASH_SENHA: ${{ secrets.DASH_SENHA }}
+          CODIGO: ${{ github.event.inputs.codigo }}
+        run: |
+          echo "::add-mask::$CODIGO"
+          cd coletor && python - <<'PY'
+          import os, requests, coletar
+          r = requests.post("https://open.tiktokapis.com/v2/oauth/token/", data={
+              "client_key": os.environ["TIKTOK_CLIENT_KEY"], "client_secret": os.environ["TIKTOK_CLIENT_SECRET"],
+              "code": os.environ["CODIGO"].strip(), "grant_type": "authorization_code",
+              "redirect_uri": "https://kcooyakawa.github.io/kco-dash/tiktok/"}, timeout=60).json()
+          if "refresh_token" not in r:
+              raise SystemExit(f"TikTok recusou: {r.get('error')} {r.get('error_description')}")
+          coletar.tt_token_salvar(r["refresh_token"]); print("TikTok conectado")
+          PY
+      - name: Guardar token (criptografado)
+        run: |
+          git config user.name "kco-dash-bot"; git config user.email "kco-dash-bot@users.noreply.github.com"
+          git add tiktok/token.json && git commit -m "TikTok conectado [skip ci]" && git push
+      - name: Atualizar painel
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run atualizar.yml -R ${{ github.repository }} || true
