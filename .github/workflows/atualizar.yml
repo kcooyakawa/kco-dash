@@ -21,6 +21,8 @@ jobs:
         env:
           SHOPIFY_LOJA: ${{ secrets.SHOPIFY_LOJA }}
           SHOPIFY_TOKEN: ${{ secrets.SHOPIFY_TOKEN }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
           META_TOKEN: ${{ secrets.META_TOKEN }}
           META_CONTA_ANUNCIOS: ${{ secrets.META_CONTA_ANUNCIOS }}
           GA4_PROPRIEDADE: ${{ secrets.GA4_PROPRIEDADE }}

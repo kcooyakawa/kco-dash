@@ -5,7 +5,8 @@ Não usa IA nem tokens do Claude: só as APIs oficiais da Shopify, Meta e Google
 
 Variáveis de ambiente (GitHub Secrets):
   SHOPIFY_LOJA          ex: pumpthejam.myshopify.com
-  SHOPIFY_TOKEN         token do app personalizado (Admin API)
+  SHOPIFY_TOKEN         token do app personalizado (Admin API), ou
+  SHOPIFY_CLIENT_ID / SHOPIFY_CLIENT_SECRET  app do Dev Dashboard
   META_TOKEN            token de usuário do sistema (Meta Business)
   META_CONTA_ANUNCIOS   ex: act_1234567890
   GA4_PROPRIEDADE       (opcional) ex: 123456789
@@ -33,8 +34,26 @@ def log(msg):
 
 
 # ---------------------------------------------------------------- Shopify
+_TOKEN_SHOPIFY = None
+def shopify_token():
+    """Token fixo (SHOPIFY_TOKEN) ou, no modelo novo do Dev Dashboard,
+    token gerado na hora com SHOPIFY_CLIENT_ID + SHOPIFY_CLIENT_SECRET."""
+    global _TOKEN_SHOPIFY
+    if _TOKEN_SHOPIFY:
+        return _TOKEN_SHOPIFY
+    loja = os.getenv("SHOPIFY_LOJA")
+    if os.getenv("SHOPIFY_TOKEN"):
+        _TOKEN_SHOPIFY = os.getenv("SHOPIFY_TOKEN")
+    elif loja and os.getenv("SHOPIFY_CLIENT_ID") and os.getenv("SHOPIFY_CLIENT_SECRET"):
+        r = requests.post(f"https://{loja}/admin/oauth/access_token", data={
+            "grant_type": "client_credentials",
+            "client_id": os.getenv("SHOPIFY_CLIENT_ID"),
+            "client_secret": os.getenv("SHOPIFY_CLIENT_SECRET")}, timeout=60)
+        r.raise_for_status()
+        _TOKEN_SHOPIFY = r.json()["access_token"]
+    return _TOKEN_SHOPIFY
 def shopify_pedidos():
-    loja, token = os.getenv("SHOPIFY_LOJA"), os.getenv("SHOPIFY_TOKEN")
+    loja, token = os.getenv("SHOPIFY_LOJA"), shopify_token()
     if not (loja and token):
         log("Shopify sem credenciais — pulando")
         return None
@@ -272,7 +291,7 @@ def instagram():
 
 # ---------------------------------------------------------------- Shopify: sessões da loja
 def shopify_sessoes():
-    loja, token = os.getenv("SHOPIFY_LOJA"), os.getenv("SHOPIFY_TOKEN")
+    loja, token = os.getenv("SHOPIFY_LOJA"), shopify_token()
     if not (loja and token):
         return None
     url = f"https://{loja}/admin/api/2025-10/graphql.json"
