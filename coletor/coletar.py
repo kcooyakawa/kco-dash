@@ -390,6 +390,45 @@ def facebook():
     return {"nome": p.get("name"), "seguidores": p.get("followers_count") or p.get("fan_count", 0), "posts": posts}
 
 
+# ---------------------------------------------------------------- YouTube (Data API v3, dados públicos do canal)
+def youtube():
+    chave, canal = os.getenv("YT_API_KEY"), os.getenv("YT_CANAL")
+    if not (chave and canal):
+        log("YouTube sem credenciais (YT_API_KEY / YT_CANAL) — pulando")
+        return None
+    g = "https://www.googleapis.com/youtube/v3"
+    canal = canal.strip()
+    filtro = {"id": canal} if canal.startswith("UC") else {"forHandle": canal if canal.startswith("@") else "@" + canal}
+    c = requests.get(f"{g}/channels", params={"key": chave, "part": "snippet,statistics,contentDetails", **filtro}, timeout=60).json()
+    if "error" in c:
+        raise RuntimeError(c["error"].get("message"))
+    if not c.get("items"):
+        raise RuntimeError(f"canal {canal} não encontrado")
+    ch = c["items"][0]
+    uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, token = [], None
+    while len(ids) < 100:
+        d = requests.get(f"{g}/playlistItems", params={"key": chave, "part": "contentDetails", "playlistId": uploads,
+                         "maxResults": 50, **({"pageToken": token} if token else {})}, timeout=60).json()
+        ids += [i["contentDetails"]["videoId"] for i in d.get("items", [])]
+        token = d.get("nextPageToken")
+        if not token:
+            break
+    posts = []
+    for k in range(0, len(ids), 50):
+        v = requests.get(f"{g}/videos", params={"key": chave, "part": "snippet,statistics", "id": ",".join(ids[k:k+50])}, timeout=60).json()
+        for x in v.get("items", []):
+            st, sn = x.get("statistics", {}), x["snippet"]
+            posts.append({"id": x["id"], "data": sn["publishedAt"][:10], "legenda": sn.get("title", "")[:90],
+                          "link": f"https://youtu.be/{x['id']}", "imagem": (sn.get("thumbnails", {}).get("medium") or {}).get("url"),
+                          "visualizacoes": int(st.get("viewCount", 0)), "curtidas": int(st.get("likeCount", 0)),
+                          "comentarios": int(st.get("commentCount", 0)), "compartilhamentos": 0})
+    est = ch.get("statistics", {})
+    log(f"YouTube: {len(posts)} vídeos")
+    return {"nome": ch["snippet"]["title"], "seguidores": int(est.get("subscriberCount", 0)),
+            "visualizacoes_canal": int(est.get("viewCount", 0)), "posts": posts}
+
+
 # ---------------------------------------------------------------- TikTok (Display API)
 def tiktok():
     ck, cs, rt = os.getenv("TIKTOK_CLIENT_KEY"), os.getenv("TIKTOK_CLIENT_SECRET"), os.getenv("TIKTOK_REFRESH_TOKEN")
@@ -441,6 +480,7 @@ def main():
         "instagram": seguro("instagram", instagram),
         "facebook": seguro("facebook", facebook),
         "tiktok": seguro("tiktok", tiktok),
+        "youtube": seguro("youtube", youtube),
         "sessoes": seguro("shopify_sessoes", shopify_sessoes),
     }
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)

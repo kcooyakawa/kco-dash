@@ -31,6 +31,8 @@ jobs:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CANAL: ${{ secrets.YT_CANAL }}
           DASH_SENHA: ${{ secrets.DASH_SENHA }}
           GA4_CREDENCIAIS_JSON: ${{ secrets.GA4_CREDENCIAIS_JSON }}
         run: python coletor/coletar.py
