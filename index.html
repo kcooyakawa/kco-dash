@@ -360,7 +360,7 @@ const tempo=s=>{s=Math.round(s||0);return s<60?s+"s":Math.floor(s/60)+"min "+(s%
 function telaSite(){const T=D.trafego;if(!T||T.pessoas===undefined){if(D.sessoes)return telaSessoes();$("#view").innerHTML=`<div class="grid">${semDados("ga4")}</div>`;return}
   const s=janela(T.serie_diaria||[]),sa=anterior(T.serie_diaria||[]);const pes=soma(s,"pessoas"),ses=soma(s,"sessoes");
   const tm=ses?s.reduce((t,x)=>t+x.tempo_medio_s*x.sessoes,0)/ses:0;
-  const chave=p=>/agenda/i.test(p.pagina)?"Agenda":/blog|revista/i.test(p.pagina)?"Blog / Revista":p.pagina==="/"?"Home":/products|collections/i.test(p.pagina)?"Loja":"Outras";
+  const chave=p=>/password|em-?breve/i.test(p.pagina)?"Em breve":/agenda/i.test(p.pagina)?"Agenda":/blog|revista/i.test(p.pagina)?"Blog / Revista":p.pagina==="/"?"Home":/products|collections/i.test(p.pagina)?"Loja":"Outras";
   const grp={};(T.paginas||[]).forEach(p=>{const k=chave(p);grp[k]=grp[k]||{v:0,p:0};grp[k].v+=p.visualizacoes;grp[k].p+=p.pessoas});
   let h=`<div class="grid">`;
   h+=kpi("Pessoas no site",int(pes),delta(pes,soma(sa,"pessoas")),spark(s.map(x=>x.pessoas),"#22e4ff"),"#22e4ff");
