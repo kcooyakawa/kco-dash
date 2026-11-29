@@ -155,9 +155,11 @@ const ICON={
  anuncios:'<path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1zM17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
  insta:'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>',
  site:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+ fb:'<path d="M14 21v-7h2.5l.5-3H14V9.2c0-.9.3-1.5 1.6-1.5H17V5.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.7 1.4-3.7 3.9V11H8.5v3H11v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+ tt:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.3 5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
  funil:'<path d="M3 4h18l-7 9v6l-4 2v-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
 };
-const TABS=[["geral","Visão geral"],["insta","Instagram"],["site","Site"],["loja","Loja"],["clientes","Clientes"],["anuncios","Anúncios"],["funil","Funil"]];
+const TABS=[["geral","Visão geral"],["insta","Instagram"],["fb","Facebook"],["tt","TikTok"],["site","Site"],["loja","Loja"],["clientes","Clientes"],["anuncios","Anúncios"],["funil","Funil"]];
 const COR=["#ff3ea5","#22e4ff","#ffd23f","#9b6bff","#7dff8a","#ff8a3d","#5ea8ff"];
 let D=null, tab=localStorage.getItem("kco-tab")||"geral", dias=30;
 try{dias=+localStorage.getItem("kco-dias")||30}catch(e){}
@@ -193,8 +195,7 @@ function pedirSenha(erro){return new Promise(ok=>{
 async function carregar(){
   if(window.__DADOS__){D=window.__DADOS__;return}
   try{const r=await fetch("dados/dados.json?"+Date.now());D=await abrir(await r.json());
-    if(!D.loja&&!D.anuncios){const r2=await fetch("dados/demo.json");D=await r2.json()}}
-  catch(e){const r2=await fetch("dados/demo.json");D=await r2.json()}
+  }catch(e){if(e&&e.message==="senha")throw e;D={gerado_em:new Date().toISOString()}}
 }
 const corte=()=>{const d=new Date();d.setDate(d.getDate()-dias);return d.toISOString().slice(0,10)};
 const corteAnt=()=>{const d=new Date();d.setDate(d.getDate()-2*dias);return d.toISOString().slice(0,10)};
@@ -339,8 +340,19 @@ function semDados(q){const t={loja:["Shopify ainda não conectado","Adicione SHO
   return`<div class="card c12 empty"><b>${t[0]}</b>${t[1]}</div>`}
 
 /* ---------- navegação ---------- */
-const TELAS={geral:telaGeral,insta:telaInsta,site:telaSite,loja:telaLoja,clientes:telaClientes,anuncios:telaAnuncios,funil:telaFunil};
-const TIT={geral:["Visão <span>geral</span>","Como a loja e os anúncios estão indo"],loja:["<span>Loja</span>","Vendas, estampas, tecidos, tamanhos e cupons"],clientes:["<span>Clientes</span>","Quem compra, quem volta e quem sumiu"],anuncios:["<span>Anúncios</span>","Desempenho das campanhas na Meta"],funil:["<span>Funil</span>","Do anúncio até a compra"],insta:["<span>Instagram</span>","Alcance, visualizações e interações por post"],site:["<span>Site</span>","Quem entrou, quanto tempo ficou e o que viu"]};
+function telaRede(k){const I=D[k],cs=dc=>`<td class="r num">${int(dc)}</td>`;const ps=[...(I.posts||[])].sort((a,b)=>b.data<a.data?-1:1);const sm=c=>ps.reduce((t,p)=>t+(p[c]||0),0);
+  let h=`<div class="grid">`+kpi("Seguidores",int(I.seguidores),"","","var(--violet)")+kpi("Posts",int(ps.length),"","","var(--cyan)")+kpi("Visualizações",int(sm("visualizacoes")),"","","var(--pink)")+kpi(k==="facebook"?"Reações":"Curtidas",int(sm(k==="facebook"?"reacoes":"curtidas")),"","","var(--yellow)");
+  h+=`<div class="card c12"><h3>Posts <em>mais recentes primeiro</em></h3><div class="scroll"><table class="tbl"><tr><th>Post</th><th>Data</th><th class="r">Visualizações</th><th class="r">${k==="facebook"?"Reações":"Curtidas"}</th><th class="r">Coment.</th><th class="r">Compart.</th></tr>${ps.map(p=>`<tr><td><a href="${p.link}" target="_blank" style="color:var(--tx);text-decoration:none;display:flex;gap:10px;align-items:center">${p.imagem?`<img src="${p.imagem}" style="width:40px;height:50px;object-fit:cover;border-radius:6px;flex:none">`:""}<span style="max-width:280px;display:inline-block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${(p.legenda||"(sem legenda)").replace(/</g,"&lt;")}</span></a></td><td class="num">${p.data.slice(8,10)}/${p.data.slice(5,7)}</td>${cs(p.visualizacoes)}${cs(k==="facebook"?p.reacoes:p.curtidas)}${cs(p.comentarios)}${cs(p.compartilhamentos)}</tr>`).join("")||'<tr><td colspan="6" class="empty">Nenhum post ainda</td></tr>'}</table></div></div></div>`;
+  $("#view").innerHTML=h}
+function telaSessoes(){const S=D.sessoes;let h=`<div class="grid">`+kpi("Sessões na loja",int(S.total),'<div class="sub">dados da Shopify</div>',"","var(--cyan)");
+  h+=`<div class="card c12"><h3>Sessões por origem</h3><table class="tbl">${(S.origens||[]).map(o=>`<tr><td>${o.origem}</td><td class="r num">${int(o.sessoes)}</td></tr>`).join("")||'<tr><td class="empty">Sem dados</td></tr>'}</table></div>`;
+  h+=`<div class="card c12"><h3>Sessões por dia</h3><table class="tbl">${[...S.por_dia].reverse().slice(0,30).map(o=>`<tr><td class="num">${o.data.slice(8,10)}/${o.data.slice(5,7)}</td><td class="r num">${int(o.sessoes)}</td></tr>`).join("")}</table></div></div>`;
+  $("#view").innerHTML=h}
+const PRECISA={geral:["loja","anuncios","instagram","facebook","tiktok"],insta:["instagram"],fb:["facebook"],tt:["tiktok"],site:["trafego","sessoes"],loja:["loja"],clientes:["loja"],anuncios:["anuncios"],funil:["loja"]};
+const NOMES={loja:"Shopify",anuncios:"Meta Ads",instagram:"Instagram",facebook:"Página do Facebook",tiktok:"TikTok",trafego:"GA4",sessoes:"Shopify"};
+function naoConectado(){const f=[...new Set(PRECISA[tab].map(k=>NOMES[k]))].join(" ou ");$("#view").innerHTML=`<div class="card" style="max-width:520px;margin:10vh auto;text-align:center"><h3 style="justify-content:center;color:#fff">Ainda não conectado</h3><p class="sub">Esta aba mostra só números reais. Falta conectar: <b>${f}</b>.</p></div>`}
+const TELAS={fb:()=>telaRede("facebook"),tt:()=>telaRede("tiktok"),geral:telaGeral,insta:telaInsta,site:telaSite,loja:telaLoja,clientes:telaClientes,anuncios:telaAnuncios,funil:telaFunil};
+const TIT={geral:["Visão <span>geral</span>","Como a loja e os anúncios estão indo"],loja:["<span>Loja</span>","Vendas, estampas, tecidos, tamanhos e cupons"],clientes:["<span>Clientes</span>","Quem compra, quem volta e quem sumiu"],anuncios:["<span>Anúncios</span>","Desempenho das campanhas na Meta"],funil:["<span>Funil</span>","Do anúncio até a compra"],fb:["<span>Facebook</span>","Página: alcance e interações por post"],tt:["<span>TikTok</span>","Visualizações e interações por vídeo"],insta:["<span>Instagram</span>","Alcance, visualizações e interações por post"],site:["<span>Site</span>","Quem entrou, quanto tempo ficou e o que viu"]};
 
 const tempo=s=>{s=Math.round(s||0);return s<60?s+"s":Math.floor(s/60)+"min "+(s%60)+"s"};
 function telaSite(){const T=D.trafego;if(!T||T.pessoas===undefined){$("#view").innerHTML=`<div class="grid">${semDados("ga4")}</div>`;return}
@@ -374,11 +386,13 @@ function render(){
   const btn=([k,n])=>`<button data-t="${k}" class="${k===tab?"on":""}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${n}</button>`;
   $("#nav").innerHTML=TABS.map(btn).join("");$("#tabbar").innerHTML=TABS.map(btn).join("");
   document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;try{localStorage.setItem("kco-tab",tab)}catch(e){};render();scrollTo({top:0,behavior:"smooth"})});
-  $("#titulo").innerHTML=TIT[tab][0]+(D.demo?'<span class="badge-demo">● Demonstração</span>':"");$("#subt").textContent=TIT[tab][1];
+  $("#titulo").innerHTML=TIT[tab][0]+"";$("#subt").textContent=TIT[tab][1];
   document.querySelectorAll("#periodo button").forEach(b=>b.classList.toggle("on",+b.dataset.d===dias));
   $("#periodo").style.visibility=["funil","clientes"].includes(tab)?"hidden":"visible";
-  const dt=new Date(D.gerado_em);$("#upd").textContent="Atualizado "+dt.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-  TELAS[tab]();
+  const dt=new Date(D.gerado_em||Date.now());$("#upd").textContent="Atualizado "+dt.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  if(!PRECISA[tab].some(k=>D[k]))return naoConectado();
+  if(tab==="site"&&!D.trafego)return telaSessoes();
+  try{TELAS[tab]()}catch(e){naoConectado()}
 }
 document.querySelectorAll("#periodo button").forEach(b=>b.onclick=()=>{dias=+b.dataset.d;try{localStorage.setItem("kco-dias",dias)}catch(e){};render()});
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(render,150)});

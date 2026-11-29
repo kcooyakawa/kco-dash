@@ -270,6 +270,102 @@ def instagram():
             "total_posts": perfil.get("media_count", 0), "posts": out}
 
 
+# ---------------------------------------------------------------- Shopify: sessões da loja
+def shopify_sessoes():
+    loja, token = os.getenv("SHOPIFY_LOJA"), os.getenv("SHOPIFY_TOKEN")
+    if not (loja and token):
+        return None
+    url = f"https://{loja}/admin/api/2025-10/graphql.json"
+    q = "query($q:String!){shopifyqlQuery(query:$q){tableData{columns{name} rows} parseErrors}}"
+    def rodar(ql):
+        d = requests.post(url, json={"query": q, "variables": {"q": ql}},
+                          headers={"X-Shopify-Access-Token": token}, timeout=60).json()
+        if "errors" in d:
+            raise RuntimeError(d["errors"])
+        r = d["data"]["shopifyqlQuery"]
+        if r.get("parseErrors"):
+            raise RuntimeError(r["parseErrors"])
+        t = r["tableData"]
+        cols = [c["name"] for c in t["columns"]]
+        return [dict(zip(cols, row)) if isinstance(row, list) else row for row in t["rows"]]
+    dia = rodar(f"FROM sessions SHOW sessions TIMESERIES day SINCE -{DIAS}d UNTIL today")
+    try:
+        origem = rodar(f"FROM sessions SHOW sessions GROUP BY referrer_source SINCE -{DIAS}d UNTIL today ORDER BY sessions DESC LIMIT 10")
+    except Exception as e:
+        log(f"Shopify sessões por origem: {e}")
+        origem = []
+    num = lambda v: int(float(v or 0))
+    por_dia = [{"data": str(r.get("day", ""))[:10], "sessoes": num(r.get("sessions"))} for r in dia]
+    log(f"Shopify sessões: {sum(x['sessoes'] for x in por_dia)}")
+    return {"por_dia": por_dia, "total": sum(x["sessoes"] for x in por_dia),
+            "origens": [{"origem": r.get("referrer_source") or "direto", "sessoes": num(r.get("sessions"))} for r in origem]}
+
+
+# ---------------------------------------------------------------- Facebook (Página)
+def facebook():
+    token, pagina = os.getenv("META_TOKEN"), os.getenv("FB_PAGINA")
+    if not (token and pagina):
+        log("Facebook sem credenciais (FB_PAGINA) — pulando")
+        return None
+    g = "https://graph.facebook.com/v21.0"
+    p = requests.get(f"{g}/{pagina}", params={"access_token": token,
+        "fields": "name,followers_count,fan_count,access_token"}, timeout=60).json()
+    if "error" in p:
+        raise RuntimeError(p["error"].get("message"))
+    pt = p.get("access_token", token)
+    d = requests.get(f"{g}/{pagina}/posts", params={"access_token": pt, "limit": 50,
+        "fields": "id,message,created_time,permalink_url,full_picture,shares,reactions.summary(true).limit(0),comments.summary(true).limit(0)"},
+        timeout=60).json()
+    if "error" in d:
+        raise RuntimeError(d["error"].get("message"))
+    posts = []
+    for m in d.get("data", []):
+        ins = requests.get(f"{g}/{m['id']}/insights", params={"access_token": pt,
+            "metric": "post_impressions,post_impressions_unique"}, timeout=60).json()
+        v = {x["name"]: (x.get("values") or [{}])[0].get("value", 0) for x in ins.get("data", [])}
+        posts.append({"id": m["id"], "data": m["created_time"][:10], "legenda": (m.get("message") or "")[:90],
+                      "link": m.get("permalink_url"), "imagem": m.get("full_picture"),
+                      "visualizacoes": v.get("post_impressions", 0), "alcance": v.get("post_impressions_unique", 0),
+                      "reacoes": m.get("reactions", {}).get("summary", {}).get("total_count", 0),
+                      "comentarios": m.get("comments", {}).get("summary", {}).get("total_count", 0),
+                      "compartilhamentos": m.get("shares", {}).get("count", 0)})
+    log(f"Facebook: {len(posts)} posts")
+    return {"nome": p.get("name"), "seguidores": p.get("followers_count") or p.get("fan_count", 0), "posts": posts}
+
+
+# ---------------------------------------------------------------- TikTok (Display API)
+def tiktok():
+    ck, cs, rt = os.getenv("TIKTOK_CLIENT_KEY"), os.getenv("TIKTOK_CLIENT_SECRET"), os.getenv("TIKTOK_REFRESH_TOKEN")
+    if not (ck and cs and rt):
+        log("TikTok sem credenciais — pulando")
+        return None
+    t = requests.post("https://open.tiktokapis.com/v2/oauth/token/", data={"client_key": ck, "client_secret": cs,
+        "grant_type": "refresh_token", "refresh_token": rt}, timeout=60).json()
+    if "access_token" not in t:
+        raise RuntimeError(t)
+    h = {"Authorization": f"Bearer {t['access_token']}"}
+    u = requests.get("https://open.tiktokapis.com/v2/user/info/", headers=h, params={
+        "fields": "display_name,follower_count,likes_count,video_count"}, timeout=60).json()
+    u = u.get("data", {}).get("user", {})
+    vids, cursor = [], None
+    while len(vids) < 100:
+        body = {"max_count": 20, **({"cursor": cursor} if cursor else {})}
+        d = requests.post("https://open.tiktokapis.com/v2/video/list/", headers=h, json=body, params={
+            "fields": "id,title,create_time,cover_image_url,share_url,view_count,like_count,comment_count,share_count"},
+            timeout=60).json().get("data", {})
+        vids += d.get("videos", [])
+        if not d.get("has_more"):
+            break
+        cursor = d.get("cursor")
+    posts = [{"id": v["id"], "data": datetime.fromtimestamp(v["create_time"], timezone.utc).date().isoformat(),
+              "legenda": (v.get("title") or "")[:90], "link": v.get("share_url"), "imagem": v.get("cover_image_url"),
+              "visualizacoes": v.get("view_count", 0), "curtidas": v.get("like_count", 0),
+              "comentarios": v.get("comment_count", 0), "compartilhamentos": v.get("share_count", 0)} for v in vids]
+    log(f"TikTok: {len(posts)} vídeos")
+    return {"nome": u.get("display_name"), "seguidores": u.get("follower_count", 0),
+            "curtidas": u.get("likes_count", 0), "posts": posts}
+
+
 def seguro(nome, fn):
     try:
         return fn()
@@ -286,6 +382,9 @@ def main():
         "anuncios": seguro("meta", meta_campanhas),
         "trafego": seguro("ga4", ga4_trafego),
         "instagram": seguro("instagram", instagram),
+        "facebook": seguro("facebook", facebook),
+        "tiktok": seguro("tiktok", tiktok),
+        "sessoes": seguro("shopify_sessoes", shopify_sessoes),
     }
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     bruto = json.dumps(dados, ensure_ascii=False).encode()

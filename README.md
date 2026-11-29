@@ -42,13 +42,24 @@ Os dados dos clientes (nomes e e-mails) são criptografados com AES-256 antes de
 2. No usuário do sistema da Meta (passo 4), atribua também a **Página** e a **conta do Instagram**, e gere o token com os escopos extras `instagram_basic`, `instagram_manage_insights`, `pages_show_list` e `pages_read_engagement`.
 3. Crie o secret `IG_CONTA` = o ID da conta do Instagram Business (aparece em Configurações do negócio → Contas do Instagram).
 
+## 5c. Facebook (Página)
+Usa o mesmo `META_TOKEN`. Atribua a Página ao usuário do sistema e crie o secret `FB_PAGINA` = ID da Página.
+
+## 5d. TikTok
+1. Em developers.tiktok.com crie um app com o produto **Login Kit + Display API** (escopos `user.info.basic`, `user.info.stats`, `video.list`).
+2. Faça o login uma vez com a conta da loja para obter o `refresh_token` (vale 1 ano).
+3. Secrets: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN`.
+
+## 5e. Sessões da loja (Shopify)
+No app "KCO Dash" da Shopify (passo 3), marque também o escopo `read_reports`. As sessões aparecem na aba Site.
+
 ## 6. Rodar e instalar
 - Vá em **Actions → Atualizar KCO Dash → Run workflow** pra fazer a primeira coleta. Depois disso ele atualiza sozinho a cada hora.
 - Abra `https://kcooyakawa.github.io/kco-dash/`.
 - **Mac:** no Safari, vá em Arquivo → Adicionar ao Dock.
 - **iPhone/iPad:** no Safari, toque em Compartilhar → Adicionar à Tela de Início.
 
-Enquanto nada estiver conectado, o painel mostra **dados de demonstração** (com o selo amarelo "Demonstração").
+O painel só mostra números reais. Aba sem conexão aparece como "Ainda não conectado".
 
 ## Rodar no seu Mac (opcional)
 ```bash
@@ -61,5 +72,4 @@ python3 coletor/coletar.py && python3 -m http.server 8000
 ## Arquivos
 - `index.html` — o app inteiro (telas, gráficos, filtros). Não tem dependências externas.
 - `coletor/coletar.py` — busca os dados nas APIs e gera o `dados.json`.
-- `coletor/gerar_demo.py` — gera os dados de demonstração.
 - `.github/workflows/atualizar.yml` — agenda que roda a coleta de hora em hora.
