@@ -1,0 +1,31 @@
+name: Atualizar KCO Dash
+on:
+  schedule:
+    - cron: "7 * * * *"   # a cada hora
+  workflow_dispatch:       # botão "Run workflow" para atualizar na hora
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Coletar dados
+        env:
+          SHOPIFY_LOJA: ${{ secrets.SHOPIFY_LOJA }}
+          SHOPIFY_TOKEN: ${{ secrets.SHOPIFY_TOKEN }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          META_CONTA_ANUNCIOS: ${{ secrets.META_CONTA_ANUNCIOS }}
+          GA4_PROPRIEDADE: ${{ secrets.GA4_PROPRIEDADE }}
+          DASH_SENHA: ${{ secrets.DASH_SENHA }}
+          GA4_CREDENCIAIS_JSON: ${{ secrets.GA4_CREDENCIAIS_JSON }}
+        run: python coletor/coletar.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: "." }
+      - uses: actions/deploy-pages@v4

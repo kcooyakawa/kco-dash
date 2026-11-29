@@ -1,0 +1,1800 @@
+{
+ "gerado_em": "2026-11-28T12:00:00+00:00",
+ "janela_dias": 90,
+ "demo": true,
+ "loja": {
+  "kpis": {
+   "receita": 100354.05,
+   "pedidos": 876,
+   "ticket_medio": 114.56,
+   "clientes": 412,
+   "recorrentes": 97
+  },
+  "serie_diaria": [
+   {
+    "dia": "2026-08-31",
+    "pedidos": 5,
+    "receita": 600.66
+   },
+   {
+    "dia": "2026-09-01",
+    "pedidos": 7,
+    "receita": 773.03
+   },
+   {
+    "dia": "2026-09-02",
+    "pedidos": 8,
+    "receita": 803.0
+   },
+   {
+    "dia": "2026-09-03",
+    "pedidos": 6,
+    "receita": 756.68
+   },
+   {
+    "dia": "2026-09-04",
+    "pedidos": 6,
+    "receita": 705.73
+   },
+   {
+    "dia": "2026-09-05",
+    "pedidos": 5,
+    "receita": 497.92
+   },
+   {
+    "dia": "2026-09-06",
+    "pedidos": 11,
+    "receita": 1193.37
+   },
+   {
+    "dia": "2026-09-07",
+    "pedidos": 7,
+    "receita": 824.42
+   },
+   {
+    "dia": "2026-09-08",
+    "pedidos": 5,
+    "receita": 500.13
+   },
+   {
+    "dia": "2026-09-09",
+    "pedidos": 6,
+    "receita": 675.23
+   },
+   {
+    "dia": "2026-09-10",
+    "pedidos": 4,
+    "receita": 500.04
+   },
+   {
+    "dia": "2026-09-11",
+    "pedidos": 11,
+    "receita": 1292.83
+   },
+   {
+    "dia": "2026-09-12",
+    "pedidos": 10,
+    "receita": 1313.26
+   },
+   {
+    "dia": "2026-09-13",
+    "pedidos": 8,
+    "receita": 989.94
+   },
+   {
+    "dia": "2026-09-14",
+    "pedidos": 10,
+    "receita": 1239.95
+   },
+   {
+    "dia": "2026-09-15",
+    "pedidos": 7,
+    "receita": 760.67
+   },
+   {
+    "dia": "2026-09-16",
+    "pedidos": 4,
+    "receita": 506.24
+   },
+   {
+    "dia": "2026-09-17",
+    "pedidos": 5,
+    "receita": 602.91
+   },
+   {
+    "dia": "2026-09-18",
+    "pedidos": 6,
+    "receita": 755.67
+   },
+   {
+    "dia": "2026-09-19",
+    "pedidos": 4,
+    "receita": 482.94
+   },
+   {
+    "dia": "2026-09-20",
+    "pedidos": 11,
+    "receita": 1100.05
+   },
+   {
+    "dia": "2026-09-21",
+    "pedidos": 8,
+    "receita": 851.35
+   },
+   {
+    "dia": "2026-09-22",
+    "pedidos": 9,
+    "receita": 1050.13
+   },
+   {
+    "dia": "2026-09-23",
+    "pedidos": 8,
+    "receita": 1019.0
+   },
+   {
+    "dia": "2026-09-24",
+    "pedidos": 4,
+    "receita": 522.25
+   },
+   {
+    "dia": "2026-09-25",
+    "pedidos": 15,
+    "receita": 1588.3
+   },
+   {
+    "dia": "2026-09-26",
+    "pedidos": 9,
+    "receita": 883.25
+   },
+   {
+    "dia": "2026-09-27",
+    "pedidos": 10,
+    "receita": 1172.56
+   },
+   {
+    "dia": "2026-09-28",
+    "pedidos": 4,
+    "receita": 483.96
+   },
+   {
+    "dia": "2026-09-29",
+    "pedidos": 7,
+    "receita": 871.63
+   },
+   {
+    "dia": "2026-09-30",
+    "pedidos": 5,
+    "receita": 507.6
+   },
+   {
+    "dia": "2026-10-01",
+    "pedidos": 9,
+    "receita": 902.61
+   },
+   {
+    "dia": "2026-10-02",
+    "pedidos": 11,
+    "receita": 1078.09
+   },
+   {
+    "dia": "2026-10-03",
+    "pedidos": 12,
+    "receita": 1324.35
+   },
+   {
+    "dia": "2026-10-04",
+    "pedidos": 10,
+    "receita": 1065.77
+   },
+   {
+    "dia": "2026-10-05",
+    "pedidos": 7,
+    "receita": 715.24
+   },
+   {
+    "dia": "2026-10-06",
+    "pedidos": 5,
+    "receita": 504.6
+   },
+   {
+    "dia": "2026-10-07",
+    "pedidos": 8,
+    "receita": 856.01
+   },
+   {
+    "dia": "2026-10-08",
+    "pedidos": 14,
+    "receita": 1623.45
+   },
+   {
+    "dia": "2026-10-09",
+    "pedidos": 13,
+    "receita": 1285.95
+   },
+   {
+    "dia": "2026-10-10",
+    "pedidos": 14,
+    "receita": 1496.29
+   },
+   {
+    "dia": "2026-10-11",
+    "pedidos": 9,
+    "receita": 1118.21
+   },
+   {
+    "dia": "2026-10-12",
+    "pedidos": 7,
+    "receita": 879.14
+   },
+   {
+    "dia": "2026-10-13",
+    "pedidos": 10,
+    "receita": 1254.07
+   },
+   {
+    "dia": "2026-10-14",
+    "pedidos": 9,
+    "receita": 990.8
+   },
+   {
+    "dia": "2026-10-15",
+    "pedidos": 11,
+    "receita": 1182.5
+   },
+   {
+    "dia": "2026-10-16",
+    "pedidos": 15,
+    "receita": 1947.88
+   },
+   {
+    "dia": "2026-10-17",
+    "pedidos": 12,
+    "receita": 1324.77
+   },
+   {
+    "dia": "2026-10-18",
+    "pedidos": 13,
+    "receita": 1549.84
+   },
+   {
+    "dia": "2026-10-19",
+    "pedidos": 10,
+    "receita": 1143.02
+   },
+   {
+    "dia": "2026-10-20",
+    "pedidos": 12,
+    "receita": 1547.19
+   },
+   {
+    "dia": "2026-10-21",
+    "pedidos": 10,
+    "receita": 1142.53
+   },
+   {
+    "dia": "2026-10-22",
+    "pedidos": 6,
+    "receita": 786.22
+   },
+   {
+    "dia": "2026-10-23",
+    "pedidos": 17,
+    "receita": 2213.25
+   },
+   {
+    "dia": "2026-10-24",
+    "pedidos": 14,
+    "receita": 1802.71
+   },
+   {
+    "dia": "2026-10-25",
+    "pedidos": 14,
+    "receita": 1765.42
+   },
+   {
+    "dia": "2026-10-26",
+    "pedidos": 7,
+    "receita": 717.17
+   },
+   {
+    "dia": "2026-10-27",
+    "pedidos": 11,
+    "receita": 1320.98
+   },
+   {
+    "dia": "2026-10-28",
+    "pedidos": 4,
+    "receita": 504.36
+   },
+   {
+    "dia": "2026-10-29",
+    "pedidos": 11,
+    "receita": 1187.57
+   },
+   {
+    "dia": "2026-10-30",
+    "pedidos": 13,
+    "receita": 1331.93
+   },
+   {
+    "dia": "2026-10-31",
+    "pedidos": 16,
+    "receita": 1817.24
+   },
+   {
+    "dia": "2026-11-01",
+    "pedidos": 8,
+    "receita": 920.45
+   },
+   {
+    "dia": "2026-11-02",
+    "pedidos": 12,
+    "receita": 1183.63
+   },
+   {
+    "dia": "2026-11-03",
+    "pedidos": 14,
+    "receita": 1454.04
+   },
+   {
+    "dia": "2026-11-04",
+    "pedidos": 10,
+    "receita": 1169.2
+   },
+   {
+    "dia": "2026-11-05",
+    "pedidos": 5,
+    "receita": 508.04
+   },
+   {
+    "dia": "2026-11-06",
+    "pedidos": 12,
+    "receita": 1288.98
+   },
+   {
+    "dia": "2026-11-07",
+    "pedidos": 10,
+    "receita": 1290.25
+   },
+   {
+    "dia": "2026-11-08",
+    "pedidos": 12,
+    "receita": 1382.27
+   },
+   {
+    "dia": "2026-11-09",
+    "pedidos": 7,
+    "receita": 799.77
+   },
+   {
+    "dia": "2026-11-10",
+    "pedidos": 11,
+    "receita": 1405.82
+   },
+   {
+    "dia": "2026-11-11",
+    "pedidos": 4,
+    "receita": 506.24
+   },
+   {
+    "dia": "2026-11-12",
+    "pedidos": 8,
+    "receita": 904.26
+   },
+   {
+    "dia": "2026-11-13",
+    "pedidos": 17,
+    "receita": 2119.12
+   },
+   {
+    "dia": "2026-11-14",
+    "pedidos": 16,
+    "receita": 1957.57
+   },
+   {
+    "dia": "2026-11-15",
+    "pedidos": 19,
+    "receita": 2003.85
+   },
+   {
+    "dia": "2026-11-16",
+    "pedidos": 6,
+    "receita": 687.4
+   },
+   {
+    "dia": "2026-11-17",
+    "pedidos": 12,
+    "receita": 1386.37
+   },
+   {
+    "dia": "2026-11-18",
+    "pedidos": 12,
+    "receita": 1305.96
+   },
+   {
+    "dia": "2026-11-19",
+    "pedidos": 8,
+    "receita": 788.92
+   },
+   {
+    "dia": "2026-11-20",
+    "pedidos": 13,
+    "receita": 1500.42
+   },
+   {
+    "dia": "2026-11-21",
+    "pedidos": 16,
+    "receita": 1625.0
+   },
+   {
+    "dia": "2026-11-22",
+    "pedidos": 8,
+    "receita": 995.89
+   },
+   {
+    "dia": "2026-11-23",
+    "pedidos": 6,
+    "receita": 755.07
+   },
+   {
+    "dia": "2026-11-24",
+    "pedidos": 13,
+    "receita": 1680.27
+   },
+   {
+    "dia": "2026-11-25",
+    "pedidos": 11,
+    "receita": 1335.39
+   },
+   {
+    "dia": "2026-11-26",
+    "pedidos": 11,
+    "receita": 1428.94
+   },
+   {
+    "dia": "2026-11-27",
+    "pedidos": 19,
+    "receita": 1905.04
+   },
+   {
+    "dia": "2026-11-28",
+    "pedidos": 17,
+    "receita": 1862.03
+   }
+  ],
+  "top_produtos": [
+   {
+    "nome": "Fita K7 Neon",
+    "qtd": 142
+   },
+   {
+    "nome": "Eurodance 95",
+    "qtd": 118
+   },
+   {
+    "nome": "Fliperama Chrome",
+    "qtd": 103
+   },
+   {
+    "nome": "Walkman Sunset",
+    "qtd": 88
+   },
+   {
+    "nome": "Disco Globe P",
+    "qtd": 76
+   },
+   {
+    "nome": "Tamagotchi Love",
+    "qtd": 61
+   },
+   {
+    "nome": "VHS Rewind",
+    "qtd": 55
+   },
+   {
+    "nome": "Pump The Jam Classic",
+    "qtd": 47
+   },
+   {
+    "nome": "Rádio FM 98",
+    "qtd": 39
+   },
+   {
+    "nome": "Patins Roller",
+    "qtd": 28
+   }
+  ],
+  "tecidos": {
+   "Quality": 384,
+   "Prime": 251,
+   "Pima": 122
+  },
+  "tamanhos": {
+   "P": 88,
+   "M": 231,
+   "G": 246,
+   "GG": 142,
+   "XGG": 50
+  },
+  "cupons": [
+   {
+    "codigo": "BLACKJAM",
+    "usos": 96,
+    "receita": 10450.0
+   },
+   {
+    "codigo": "VOLTA10",
+    "usos": 41,
+    "receita": 4380.0
+   },
+   {
+    "codigo": "FLASHBACK",
+    "usos": 27,
+    "receita": 3010.0
+   },
+   {
+    "codigo": "PRIMEIRA",
+    "usos": 19,
+    "receita": 2105.0
+   }
+  ],
+  "receita_por_origem": {
+   "instagram": 41145.1605,
+   "facebook": 18063.729,
+   "google": 14049.567000000001,
+   "tiktok": 9031.8645,
+   "direto": 13046.0265,
+   "email": 5017.7025
+  },
+  "clientes": [
+   {
+    "nome": "Vivi Ramos",
+    "email": "cliente19@email.com",
+    "pedidos": 5,
+    "total_historico": 5,
+    "gasto": 742.73,
+    "dias_sem_comprar": 86,
+    "segmento": "Fã",
+    "ultima": "2026-09-03"
+   },
+   {
+    "nome": "Tiago M.",
+    "email": "cliente38@email.com",
+    "pedidos": 5,
+    "total_historico": 5,
+    "gasto": 727.47,
+    "dias_sem_comprar": 18,
+    "segmento": "Fã",
+    "ultima": "2026-11-10"
+   },
+   {
+    "nome": "Vivi N.",
+    "email": "cliente39@email.com",
+    "pedidos": 5,
+    "total_historico": 5,
+    "gasto": 708.73,
+    "dias_sem_comprar": 73,
+    "segmento": "Fã",
+    "ultima": "2026-09-16"
+   },
+   {
+    "nome": "Nina H.",
+    "email": "cliente33@email.com",
+    "pedidos": 5,
+    "total_historico": 5,
+    "gasto": 687.64,
+    "dias_sem_comprar": 110,
+    "segmento": "Fã",
+    "ultima": "2026-08-10"
+   },
+   {
+    "nome": "Iara W.",
+    "email": "cliente48@email.com",
+    "pedidos": 5,
+    "total_historico": 5,
+    "gasto": 664.82,
+    "dias_sem_comprar": 12,
+    "segmento": "Fã",
+    "ultima": "2026-11-16"
+   },
+   {
+    "nome": "Elisa S.",
+    "email": "cliente44@email.com",
+    "pedidos": 5,
+    "total_historico": 5,
+    "gasto": 656.94,
+    "dias_sem_comprar": 7,
+    "segmento": "Fã",
+    "ultima": "2026-11-21"
+   },
+   {
+    "nome": "Sofia L.",
+    "email": "cliente37@email.com",
+    "pedidos": 5,
+    "total_historico": 5,
+    "gasto": 607.31,
+    "dias_sem_comprar": 81,
+    "segmento": "Fã",
+    "ultima": "2026-09-08"
+   },
+   {
+    "nome": "Nina B.",
+    "email": "cliente53@email.com",
+    "pedidos": 4,
+    "total_historico": 4,
+    "gasto": 569.11,
+    "dias_sem_comprar": 64,
+    "segmento": "Fã",
+    "ultima": "2026-09-25"
+   },
+   {
+    "nome": "Felipe T.",
+    "email": "cliente45@email.com",
+    "pedidos": 5,
+    "total_historico": 5,
+    "gasto": 561.14,
+    "dias_sem_comprar": 88,
+    "segmento": "Fã",
+    "ultima": "2026-09-01"
+   },
+   {
+    "nome": "Bruno Lima",
+    "email": "cliente1@email.com",
+    "pedidos": 5,
+    "total_historico": 5,
+    "gasto": 559.61,
+    "dias_sem_comprar": 91,
+    "segmento": "Fã",
+    "ultima": "2026-08-29"
+   },
+   {
+    "nome": "Hugo B.",
+    "email": "cliente27@email.com",
+    "pedidos": 5,
+    "total_historico": 5,
+    "gasto": 550.25,
+    "dias_sem_comprar": 84,
+    "segmento": "Fã",
+    "ultima": "2026-09-05"
+   },
+   {
+    "nome": "Kaio Alves",
+    "email": "cliente10@email.com",
+    "pedidos": 4,
+    "total_historico": 4,
+    "gasto": 531.66,
+    "dias_sem_comprar": 14,
+    "segmento": "Fã",
+    "ultima": "2026-11-14"
+   },
+   {
+    "nome": "Iara C.",
+    "email": "cliente28@email.com",
+    "pedidos": 5,
+    "total_historico": 5,
+    "gasto": 501.24,
+    "dias_sem_comprar": 100,
+    "segmento": "Fã",
+    "ultima": "2026-08-20"
+   },
+   {
+    "nome": "Paula J.",
+    "email": "cliente35@email.com",
+    "pedidos": 4,
+    "total_historico": 4,
+    "gasto": 456.84,
+    "dias_sem_comprar": 20,
+    "segmento": "Fã",
+    "ultima": "2026-11-08"
+   },
+   {
+    "nome": "Carla W.",
+    "email": "cliente22@email.com",
+    "pedidos": 4,
+    "total_historico": 4,
+    "gasto": 452.65,
+    "dias_sem_comprar": 1,
+    "segmento": "Fã",
+    "ultima": "2026-11-27"
+   },
+   {
+    "nome": "Bruno V.",
+    "email": "cliente21@email.com",
+    "pedidos": 4,
+    "total_historico": 4,
+    "gasto": 431.51,
+    "dias_sem_comprar": 24,
+    "segmento": "Fã",
+    "ultima": "2026-11-04"
+   },
+   {
+    "nome": "Lara Moraes",
+    "email": "cliente11@email.com",
+    "pedidos": 3,
+    "total_historico": 3,
+    "gasto": 374.25,
+    "dias_sem_comprar": 85,
+    "segmento": "Fã",
+    "ultima": "2026-09-04"
+   },
+   {
+    "nome": "Gabi A.",
+    "email": "cliente26@email.com",
+    "pedidos": 3,
+    "total_historico": 3,
+    "gasto": 371.2,
+    "dias_sem_comprar": 11,
+    "segmento": "Fã",
+    "ultima": "2026-11-17"
+   },
+   {
+    "nome": "Otávio I.",
+    "email": "cliente34@email.com",
+    "pedidos": 3,
+    "total_historico": 3,
+    "gasto": 348.92,
+    "dias_sem_comprar": 98,
+    "segmento": "Fã",
+    "ultima": "2026-08-22"
+   },
+   {
+    "nome": "Marcos Viana",
+    "email": "cliente12@email.com",
+    "pedidos": 3,
+    "total_historico": 3,
+    "gasto": 346.17,
+    "dias_sem_comprar": 65,
+    "segmento": "Fã",
+    "ultima": "2026-09-24"
+   },
+   {
+    "nome": "Kaio E.",
+    "email": "cliente30@email.com",
+    "pedidos": 3,
+    "total_historico": 3,
+    "gasto": 306.25,
+    "dias_sem_comprar": 76,
+    "segmento": "Fã",
+    "ultima": "2026-09-13"
+   },
+   {
+    "nome": "Elisa Prado",
+    "email": "cliente4@email.com",
+    "pedidos": 2,
+    "total_historico": 2,
+    "gasto": 275.95,
+    "dias_sem_comprar": 68,
+    "segmento": "Recorrente",
+    "ultima": "2026-09-21"
+   },
+   {
+    "nome": "Lara Z.",
+    "email": "cliente51@email.com",
+    "pedidos": 2,
+    "total_historico": 2,
+    "gasto": 272.93,
+    "dias_sem_comprar": 31,
+    "segmento": "Recorrente",
+    "ultima": "2026-10-28"
+   },
+   {
+    "nome": "Sofia F.",
+    "email": "cliente57@email.com",
+    "pedidos": 2,
+    "total_historico": 2,
+    "gasto": 265.15,
+    "dias_sem_comprar": 33,
+    "segmento": "Recorrente",
+    "ultima": "2026-10-26"
+   },
+   {
+    "nome": "Tiago G.",
+    "email": "cliente58@email.com",
+    "pedidos": 2,
+    "total_historico": 2,
+    "gasto": 256.78,
+    "dias_sem_comprar": 80,
+    "segmento": "Recorrente",
+    "ultima": "2026-09-09"
+   },
+   {
+    "nome": "Felipe Ito",
+    "email": "cliente5@email.com",
+    "pedidos": 2,
+    "total_historico": 2,
+    "gasto": 250.01,
+    "dias_sem_comprar": 58,
+    "segmento": "Recorrente",
+    "ultima": "2026-10-01"
+   },
+   {
+    "nome": "Gabi U.",
+    "email": "cliente46@email.com",
+    "pedidos": 2,
+    "total_historico": 2,
+    "gasto": 245.69,
+    "dias_sem_comprar": 1,
+    "segmento": "Recorrente",
+    "ultima": "2026-11-27"
+   },
+   {
+    "nome": "Diego X.",
+    "email": "cliente23@email.com",
+    "pedidos": 2,
+    "total_historico": 2,
+    "gasto": 232.35,
+    "dias_sem_comprar": 71,
+    "segmento": "Recorrente",
+    "ultima": "2026-09-18"
+   },
+   {
+    "nome": "Sofia Kato",
+    "email": "cliente17@email.com",
+    "pedidos": 2,
+    "total_historico": 2,
+    "gasto": 216.32,
+    "dias_sem_comprar": 56,
+    "segmento": "Recorrente",
+    "ultima": "2026-10-03"
+   },
+   {
+    "nome": "Ana Souza",
+    "email": "cliente0@email.com",
+    "pedidos": 2,
+    "total_historico": 2,
+    "gasto": 212.92,
+    "dias_sem_comprar": 80,
+    "segmento": "Recorrente",
+    "ultima": "2026-09-09"
+   },
+   {
+    "nome": "João D.",
+    "email": "cliente29@email.com",
+    "pedidos": 2,
+    "total_historico": 2,
+    "gasto": 208.98,
+    "dias_sem_comprar": 105,
+    "segmento": "Recorrente",
+    "ultima": "2026-08-15"
+   },
+   {
+    "nome": "Kaio Y.",
+    "email": "cliente50@email.com",
+    "pedidos": 2,
+    "total_historico": 2,
+    "gasto": 207.44,
+    "dias_sem_comprar": 104,
+    "segmento": "Recorrente",
+    "ultima": "2026-08-16"
+   },
+   {
+    "nome": "Paula D.",
+    "email": "cliente55@email.com",
+    "pedidos": 2,
+    "total_historico": 2,
+    "gasto": 204.67,
+    "dias_sem_comprar": 99,
+    "segmento": "Recorrente",
+    "ultima": "2026-08-21"
+   },
+   {
+    "nome": "Felipe Z.",
+    "email": "cliente25@email.com",
+    "pedidos": 2,
+    "total_historico": 2,
+    "gasto": 200.11,
+    "dias_sem_comprar": 24,
+    "segmento": "Recorrente",
+    "ultima": "2026-11-04"
+   },
+   {
+    "nome": "Otávio Reis",
+    "email": "cliente14@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 149.47,
+    "dias_sem_comprar": 52,
+    "segmento": "Novo",
+    "ultima": "2026-10-07"
+   },
+   {
+    "nome": "Hugo V.",
+    "email": "cliente47@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 146.63,
+    "dias_sem_comprar": 96,
+    "segmento": "Sumido",
+    "ultima": "2026-08-24"
+   },
+   {
+    "nome": "Diego Rocha",
+    "email": "cliente3@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 146.61,
+    "dias_sem_comprar": 26,
+    "segmento": "Novo",
+    "ultima": "2026-11-02"
+   },
+   {
+    "nome": "Otávio C.",
+    "email": "cliente54@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 145.52,
+    "dias_sem_comprar": 62,
+    "segmento": "Sumido",
+    "ultima": "2026-09-27"
+   },
+   {
+    "nome": "Tiago Melo",
+    "email": "cliente18@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 142.06,
+    "dias_sem_comprar": 86,
+    "segmento": "Sumido",
+    "ultima": "2026-09-03"
+   },
+   {
+    "nome": "Diego R.",
+    "email": "cliente43@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 141.79,
+    "dias_sem_comprar": 49,
+    "segmento": "Novo",
+    "ultima": "2026-10-10"
+   },
+   {
+    "nome": "Rafa K.",
+    "email": "cliente36@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 141.24,
+    "dias_sem_comprar": 6,
+    "segmento": "Novo",
+    "ultima": "2026-11-22"
+   },
+   {
+    "nome": "Rafa Gomes",
+    "email": "cliente16@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 137.04,
+    "dias_sem_comprar": 81,
+    "segmento": "Sumido",
+    "ultima": "2026-09-08"
+   },
+   {
+    "nome": "Marcos A.",
+    "email": "cliente52@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 136.99,
+    "dias_sem_comprar": 30,
+    "segmento": "Novo",
+    "ultima": "2026-10-29"
+   },
+   {
+    "nome": "João X.",
+    "email": "cliente49@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 136.84,
+    "dias_sem_comprar": 96,
+    "segmento": "Sumido",
+    "ultima": "2026-08-24"
+   },
+   {
+    "nome": "Ana O.",
+    "email": "cliente40@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 134.32,
+    "dias_sem_comprar": 106,
+    "segmento": "Sumido",
+    "ultima": "2026-08-14"
+   },
+   {
+    "nome": "Rafa E.",
+    "email": "cliente56@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 129.99,
+    "dias_sem_comprar": 10,
+    "segmento": "Novo",
+    "ultima": "2026-11-18"
+   },
+   {
+    "nome": "Marcos G.",
+    "email": "cliente32@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 129.28,
+    "dias_sem_comprar": 11,
+    "segmento": "Novo",
+    "ultima": "2026-11-17"
+   },
+   {
+    "nome": "Iara Costa",
+    "email": "cliente8@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 125.28,
+    "dias_sem_comprar": 94,
+    "segmento": "Sumido",
+    "ultima": "2026-08-26"
+   },
+   {
+    "nome": "João Pires",
+    "email": "cliente9@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 123.74,
+    "dias_sem_comprar": 66,
+    "segmento": "Sumido",
+    "ultima": "2026-09-23"
+   },
+   {
+    "nome": "Carla Q.",
+    "email": "cliente42@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 118.04,
+    "dias_sem_comprar": 82,
+    "segmento": "Sumido",
+    "ultima": "2026-09-07"
+   },
+   {
+    "nome": "Gabi Nunes",
+    "email": "cliente6@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 117.35,
+    "dias_sem_comprar": 35,
+    "segmento": "Novo",
+    "ultima": "2026-10-24"
+   },
+   {
+    "nome": "Nina Sato",
+    "email": "cliente13@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 117.14,
+    "dias_sem_comprar": 30,
+    "segmento": "Novo",
+    "ultima": "2026-10-29"
+   },
+   {
+    "nome": "Elisa Y.",
+    "email": "cliente24@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 115.48,
+    "dias_sem_comprar": 113,
+    "segmento": "Sumido",
+    "ultima": "2026-08-07"
+   },
+   {
+    "nome": "Lara F.",
+    "email": "cliente31@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 115.21,
+    "dias_sem_comprar": 39,
+    "segmento": "Novo",
+    "ultima": "2026-10-20"
+   },
+   {
+    "nome": "Ana U.",
+    "email": "cliente20@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 114.65,
+    "dias_sem_comprar": 89,
+    "segmento": "Sumido",
+    "ultima": "2026-08-31"
+   },
+   {
+    "nome": "Carla Mendes",
+    "email": "cliente2@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 113.09,
+    "dias_sem_comprar": 21,
+    "segmento": "Novo",
+    "ultima": "2026-11-07"
+   },
+   {
+    "nome": "Paula Dias",
+    "email": "cliente15@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 106.49,
+    "dias_sem_comprar": 108,
+    "segmento": "Sumido",
+    "ultima": "2026-08-12"
+   },
+   {
+    "nome": "Vivi H.",
+    "email": "cliente59@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 103.03,
+    "dias_sem_comprar": 62,
+    "segmento": "Sumido",
+    "ultima": "2026-09-27"
+   },
+   {
+    "nome": "Hugo Tanaka",
+    "email": "cliente7@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 101.85,
+    "dias_sem_comprar": 33,
+    "segmento": "Novo",
+    "ultima": "2026-10-26"
+   },
+   {
+    "nome": "Bruno P.",
+    "email": "cliente41@email.com",
+    "pedidos": 1,
+    "total_historico": 1,
+    "gasto": 101.56,
+    "dias_sem_comprar": 11,
+    "segmento": "Novo",
+    "ultima": "2026-11-17"
+   }
+  ]
+ },
+ "anuncios": {
+  "campanhas": [
+   {
+    "nome": "Black Friday Retrô",
+    "gasto": 3200,
+    "impressoes": 331003,
+    "cliques": 6755,
+    "carrinho": 444,
+    "compras": 111,
+    "receita": 13120.0,
+    "ctr": 2.04,
+    "cpc": 0.47,
+    "roas": 4.1
+   },
+   {
+    "nome": "Remarketing Carrinho",
+    "gasto": 1400,
+    "impressoes": 174452,
+    "cliques": 3569,
+    "carrinho": 296,
+    "compras": 74,
+    "receita": 8820.0,
+    "ctr": 2.05,
+    "cpc": 0.39,
+    "roas": 6.3
+   },
+   {
+    "nome": "Lançamento Eurodance 95",
+    "gasto": 2100,
+    "impressoes": 219539,
+    "cliques": 4002,
+    "carrinho": 192,
+    "compras": 48,
+    "receita": 5670.0,
+    "ctr": 1.82,
+    "cpc": 0.52,
+    "roas": 2.7
+   },
+   {
+    "nome": "Público Frio Anos 90",
+    "gasto": 2600,
+    "impressoes": 294406,
+    "cliques": 5160,
+    "carrinho": 120,
+    "compras": 30,
+    "receita": 3640.0,
+    "ctr": 1.75,
+    "cpc": 0.5,
+    "roas": 1.4
+   },
+   {
+    "nome": "Stories Flashback Party",
+    "gasto": 900,
+    "impressoes": 86332,
+    "cliques": 2029,
+    "carrinho": 64,
+    "compras": 16,
+    "receita": 1980.0,
+    "ctr": 2.35,
+    "cpc": 0.44,
+    "roas": 2.2
+   }
+  ],
+  "serie_diaria": [
+   {
+    "dia": "2026-08-31",
+    "gasto": 290.14,
+    "cliques": 824,
+    "compras": 2
+   },
+   {
+    "dia": "2026-09-01",
+    "gasto": 290.32,
+    "cliques": 815,
+    "compras": 3
+   },
+   {
+    "dia": "2026-09-02",
+    "gasto": 297.1,
+    "cliques": 804,
+    "compras": 4
+   },
+   {
+    "dia": "2026-09-03",
+    "gasto": 303.93,
+    "cliques": 750,
+    "compras": 3
+   },
+   {
+    "dia": "2026-09-04",
+    "gasto": 344.34,
+    "cliques": 1160,
+    "compras": 3
+   },
+   {
+    "dia": "2026-09-05",
+    "gasto": 411.19,
+    "cliques": 1047,
+    "compras": 2
+   },
+   {
+    "dia": "2026-09-06",
+    "gasto": 407.46,
+    "cliques": 984,
+    "compras": 6
+   },
+   {
+    "dia": "2026-09-07",
+    "gasto": 384.85,
+    "cliques": 1018,
+    "compras": 3
+   },
+   {
+    "dia": "2026-09-08",
+    "gasto": 326.43,
+    "cliques": 984,
+    "compras": 2
+   },
+   {
+    "dia": "2026-09-09",
+    "gasto": 343.78,
+    "cliques": 997,
+    "compras": 3
+   },
+   {
+    "dia": "2026-09-10",
+    "gasto": 399.86,
+    "cliques": 996,
+    "compras": 2
+   },
+   {
+    "dia": "2026-09-11",
+    "gasto": 377.73,
+    "cliques": 1227,
+    "compras": 6
+   },
+   {
+    "dia": "2026-09-12",
+    "gasto": 322.93,
+    "cliques": 872,
+    "compras": 5
+   },
+   {
+    "dia": "2026-09-13",
+    "gasto": 329.88,
+    "cliques": 919,
+    "compras": 4
+   },
+   {
+    "dia": "2026-09-14",
+    "gasto": 391.02,
+    "cliques": 1271,
+    "compras": 5
+   },
+   {
+    "dia": "2026-09-15",
+    "gasto": 410.34,
+    "cliques": 1195,
+    "compras": 3
+   },
+   {
+    "dia": "2026-09-16",
+    "gasto": 447.46,
+    "cliques": 1238,
+    "compras": 2
+   },
+   {
+    "dia": "2026-09-17",
+    "gasto": 325.89,
+    "cliques": 991,
+    "compras": 2
+   },
+   {
+    "dia": "2026-09-18",
+    "gasto": 359.44,
+    "cliques": 957,
+    "compras": 3
+   },
+   {
+    "dia": "2026-09-19",
+    "gasto": 324.96,
+    "cliques": 894,
+    "compras": 2
+   },
+   {
+    "dia": "2026-09-20",
+    "gasto": 431.55,
+    "cliques": 1016,
+    "compras": 6
+   },
+   {
+    "dia": "2026-09-21",
+    "gasto": 380.93,
+    "cliques": 1236,
+    "compras": 4
+   },
+   {
+    "dia": "2026-09-22",
+    "gasto": 452.07,
+    "cliques": 1439,
+    "compras": 4
+   },
+   {
+    "dia": "2026-09-23",
+    "gasto": 369.58,
+    "cliques": 997,
+    "compras": 4
+   },
+   {
+    "dia": "2026-09-24",
+    "gasto": 353.93,
+    "cliques": 853,
+    "compras": 2
+   },
+   {
+    "dia": "2026-09-25",
+    "gasto": 367.67,
+    "cliques": 1022,
+    "compras": 8
+   },
+   {
+    "dia": "2026-09-26",
+    "gasto": 395.85,
+    "cliques": 1046,
+    "compras": 4
+   },
+   {
+    "dia": "2026-09-27",
+    "gasto": 472.83,
+    "cliques": 1432,
+    "compras": 5
+   },
+   {
+    "dia": "2026-09-28",
+    "gasto": 349.16,
+    "cliques": 1145,
+    "compras": 2
+   },
+   {
+    "dia": "2026-09-29",
+    "gasto": 466.23,
+    "cliques": 1472,
+    "compras": 3
+   },
+   {
+    "dia": "2026-09-30",
+    "gasto": 434.8,
+    "cliques": 989,
+    "compras": 2
+   },
+   {
+    "dia": "2026-10-01",
+    "gasto": 377.43,
+    "cliques": 903,
+    "compras": 4
+   },
+   {
+    "dia": "2026-10-02",
+    "gasto": 371.58,
+    "cliques": 862,
+    "compras": 6
+   },
+   {
+    "dia": "2026-10-03",
+    "gasto": 356.17,
+    "cliques": 1157,
+    "compras": 6
+   },
+   {
+    "dia": "2026-10-04",
+    "gasto": 403.43,
+    "cliques": 1063,
+    "compras": 5
+   },
+   {
+    "dia": "2026-10-05",
+    "gasto": 475.85,
+    "cliques": 1613,
+    "compras": 3
+   },
+   {
+    "dia": "2026-10-06",
+    "gasto": 373.51,
+    "cliques": 975,
+    "compras": 2
+   },
+   {
+    "dia": "2026-10-07",
+    "gasto": 477.44,
+    "cliques": 1142,
+    "compras": 4
+   },
+   {
+    "dia": "2026-10-08",
+    "gasto": 384.12,
+    "cliques": 1095,
+    "compras": 7
+   },
+   {
+    "dia": "2026-10-09",
+    "gasto": 439.74,
+    "cliques": 1483,
+    "compras": 7
+   },
+   {
+    "dia": "2026-10-10",
+    "gasto": 419.34,
+    "cliques": 1006,
+    "compras": 7
+   },
+   {
+    "dia": "2026-10-11",
+    "gasto": 444.76,
+    "cliques": 1394,
+    "compras": 4
+   },
+   {
+    "dia": "2026-10-12",
+    "gasto": 510.29,
+    "cliques": 1644,
+    "compras": 3
+   },
+   {
+    "dia": "2026-10-13",
+    "gasto": 489.17,
+    "cliques": 1510,
+    "compras": 5
+   },
+   {
+    "dia": "2026-10-14",
+    "gasto": 380.86,
+    "cliques": 850,
+    "compras": 4
+   },
+   {
+    "dia": "2026-10-15",
+    "gasto": 415.28,
+    "cliques": 1258,
+    "compras": 6
+   },
+   {
+    "dia": "2026-10-16",
+    "gasto": 519.53,
+    "cliques": 1738,
+    "compras": 8
+   },
+   {
+    "dia": "2026-10-17",
+    "gasto": 414.26,
+    "cliques": 1024,
+    "compras": 6
+   },
+   {
+    "dia": "2026-10-18",
+    "gasto": 511.64,
+    "cliques": 1641,
+    "compras": 7
+   },
+   {
+    "dia": "2026-10-19",
+    "gasto": 479.22,
+    "cliques": 1514,
+    "compras": 5
+   },
+   {
+    "dia": "2026-10-20",
+    "gasto": 499.52,
+    "cliques": 1548,
+    "compras": 6
+   },
+   {
+    "dia": "2026-10-21",
+    "gasto": 417.19,
+    "cliques": 1312,
+    "compras": 5
+   },
+   {
+    "dia": "2026-10-22",
+    "gasto": 449.82,
+    "cliques": 1206,
+    "compras": 3
+   },
+   {
+    "dia": "2026-10-23",
+    "gasto": 498.07,
+    "cliques": 1197,
+    "compras": 9
+   },
+   {
+    "dia": "2026-10-24",
+    "gasto": 511.71,
+    "cliques": 1215,
+    "compras": 7
+   },
+   {
+    "dia": "2026-10-25",
+    "gasto": 538.24,
+    "cliques": 1608,
+    "compras": 7
+   },
+   {
+    "dia": "2026-10-26",
+    "gasto": 405.19,
+    "cliques": 1363,
+    "compras": 3
+   },
+   {
+    "dia": "2026-10-27",
+    "gasto": 479.12,
+    "cliques": 1590,
+    "compras": 6
+   },
+   {
+    "dia": "2026-10-28",
+    "gasto": 437.15,
+    "cliques": 1093,
+    "compras": 2
+   },
+   {
+    "dia": "2026-10-29",
+    "gasto": 443.48,
+    "cliques": 1287,
+    "compras": 6
+   },
+   {
+    "dia": "2026-10-30",
+    "gasto": 539.4,
+    "cliques": 1415,
+    "compras": 7
+   },
+   {
+    "dia": "2026-10-31",
+    "gasto": 495.87,
+    "cliques": 1629,
+    "compras": 8
+   },
+   {
+    "dia": "2026-11-01",
+    "gasto": 490.86,
+    "cliques": 1388,
+    "compras": 4
+   },
+   {
+    "dia": "2026-11-02",
+    "gasto": 480.22,
+    "cliques": 1162,
+    "compras": 6
+   },
+   {
+    "dia": "2026-11-03",
+    "gasto": 487.09,
+    "cliques": 1495,
+    "compras": 7
+   },
+   {
+    "dia": "2026-11-04",
+    "gasto": 468.64,
+    "cliques": 1322,
+    "compras": 5
+   },
+   {
+    "dia": "2026-11-05",
+    "gasto": 503.64,
+    "cliques": 1258,
+    "compras": 2
+   },
+   {
+    "dia": "2026-11-06",
+    "gasto": 535.52,
+    "cliques": 1504,
+    "compras": 6
+   },
+   {
+    "dia": "2026-11-07",
+    "gasto": 491.65,
+    "cliques": 1443,
+    "compras": 5
+   },
+   {
+    "dia": "2026-11-08",
+    "gasto": 503.5,
+    "cliques": 1526,
+    "compras": 6
+   },
+   {
+    "dia": "2026-11-09",
+    "gasto": 565.81,
+    "cliques": 1719,
+    "compras": 3
+   },
+   {
+    "dia": "2026-11-10",
+    "gasto": 568.11,
+    "cliques": 1426,
+    "compras": 6
+   },
+   {
+    "dia": "2026-11-11",
+    "gasto": 457.6,
+    "cliques": 1073,
+    "compras": 2
+   },
+   {
+    "dia": "2026-11-12",
+    "gasto": 450.76,
+    "cliques": 1121,
+    "compras": 4
+   },
+   {
+    "dia": "2026-11-13",
+    "gasto": 568.38,
+    "cliques": 1355,
+    "compras": 9
+   },
+   {
+    "dia": "2026-11-14",
+    "gasto": 537.44,
+    "cliques": 1274,
+    "compras": 8
+   },
+   {
+    "dia": "2026-11-15",
+    "gasto": 580.55,
+    "cliques": 1554,
+    "compras": 10
+   },
+   {
+    "dia": "2026-11-16",
+    "gasto": 587.98,
+    "cliques": 1880,
+    "compras": 3
+   },
+   {
+    "dia": "2026-11-17",
+    "gasto": 499.08,
+    "cliques": 1215,
+    "compras": 6
+   },
+   {
+    "dia": "2026-11-18",
+    "gasto": 554.9,
+    "cliques": 1233,
+    "compras": 6
+   },
+   {
+    "dia": "2026-11-19",
+    "gasto": 502.41,
+    "cliques": 1481,
+    "compras": 4
+   },
+   {
+    "dia": "2026-11-20",
+    "gasto": 467.2,
+    "cliques": 1580,
+    "compras": 7
+   },
+   {
+    "dia": "2026-11-21",
+    "gasto": 497.58,
+    "cliques": 1118,
+    "compras": 8
+   },
+   {
+    "dia": "2026-11-22",
+    "gasto": 500.46,
+    "cliques": 1178,
+    "compras": 4
+   },
+   {
+    "dia": "2026-11-23",
+    "gasto": 501.01,
+    "cliques": 1192,
+    "compras": 3
+   },
+   {
+    "dia": "2026-11-24",
+    "gasto": 546.88,
+    "cliques": 1662,
+    "compras": 7
+   },
+   {
+    "dia": "2026-11-25",
+    "gasto": 528.74,
+    "cliques": 1209,
+    "compras": 6
+   },
+   {
+    "dia": "2026-11-26",
+    "gasto": 560.22,
+    "cliques": 1771,
+    "compras": 6
+   },
+   {
+    "dia": "2026-11-27",
+    "gasto": 594.39,
+    "cliques": 1631,
+    "compras": 10
+   },
+   {
+    "dia": "2026-11-28",
+    "gasto": 553.23,
+    "cliques": 1832,
+    "compras": 9
+   }
+  ]
+ },
+ "trafego": {
+  "sessoes": 38420,
+  "carrinho": 2970,
+  "fontes": [
+   {
+    "fonte": "instagram",
+    "sessoes": 14200,
+    "carrinho": 1136,
+    "compras": 269
+   },
+   {
+    "fonte": "facebook",
+    "sessoes": 7100,
+    "carrinho": 568,
+    "compras": 134
+   },
+   {
+    "fonte": "google",
+    "sessoes": 6300,
+    "carrinho": 504,
+    "compras": 119
+   },
+   {
+    "fonte": "direto",
+    "sessoes": 5200,
+    "carrinho": 416,
+    "compras": 98
+   },
+   {
+    "fonte": "tiktok",
+    "sessoes": 3900,
+    "carrinho": 312,
+    "compras": 74
+   },
+   {
+    "fonte": "email",
+    "sessoes": 1720,
+    "carrinho": 137,
+    "compras": 32
+   }
+  ]
+ }
+}

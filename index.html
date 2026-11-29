@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KCO Dash">
+<meta name="theme-color" content="#0b0820">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone.svg">
+<link rel="apple-touch-icon" href="icone-180.png">
+<title>KCO Dash</title>
+<style>
+:root{
+  --bg:#0b0820;--bg2:#120d2e;--card:#17123a;--card2:#1e1848;--line:#2c2560;
+  --tx:#f2efff;--tx2:#a9a3cf;--tx3:#6f68a0;
+  --pink:#ff3ea5;--cyan:#22e4ff;--yellow:#ffd23f;--lime:#7dff8a;--violet:#9b6bff;--orange:#ff8a3d;
+  --red:#ff5470;--r:18px;--safe-b:env(safe-area-inset-bottom);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:
+  radial-gradient(1200px 600px at 85% -10%,#3a1466 0%,transparent 60%),
+  radial-gradient(900px 500px at -10% 10%,#0f3a66 0%,transparent 55%),var(--bg);min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+
+/* layout */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:28px 18px;border-right:1px solid var(--line);background:rgba(11,8,32,.55);backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:34px;padding:0 8px}
+.brand svg{width:38px;height:38px}
+.brand b{font-size:18px;letter-spacing:.5px}
+.brand small{display:block;color:var(--tx3);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:12px;color:var(--tx2);font-weight:550;margin-bottom:4px;transition:.2s}
+nav button svg{width:20px;height:20px;flex:none}
+nav button:hover{background:var(--card);color:var(--tx)}
+nav button.on{background:linear-gradient(90deg,rgba(255,62,165,.22),rgba(34,228,255,.08));color:#fff;box-shadow:inset 3px 0 0 var(--pink)}
+.side-foot{position:absolute;bottom:24px;left:18px;right:18px;font-size:12px;color:var(--tx3);padding:0 8px}
+.side-foot .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:6px;box-shadow:0 0 10px var(--lime)}
+
+main{padding:28px 34px 60px;max-width:1440px;width:100%}
+header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+h1{font-size:30px;letter-spacing:-.5px;font-weight:750}
+h1 span{color:inherit}
+.sub{color:var(--tx2);margin-top:4px;font-size:14px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{padding:7px 14px;border-radius:9px;color:var(--tx2);font-weight:600;font-size:13px}
+.seg button.on{background:var(--tx);color:var(--bg)}
+.badge-demo{display:inline-flex;align-items:center;gap:6px;background:rgba(255,210,63,.12);color:var(--yellow);border:1px solid rgba(255,210,63,.35);padding:5px 10px;border-radius:999px;font-size:12px;font-weight:650;margin-left:10px;vertical-align:middle}
+
+/* grid & cards */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative;overflow:hidden;animation:up .45s both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card h3{font-size:13px;color:var(--tx2);font-weight:650;letter-spacing:.3px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.card h3 em{font-style:normal;color:var(--tx3);font-weight:500;font-size:12px}
+.kpi .v{font-size:30px;font-weight:760;letter-spacing:-.8px;margin-top:2px}
+.kpi .l{color:var(--tx2);font-size:13px;font-weight:600}
+.kpi .d{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;margin-top:8px;padding:3px 8px;border-radius:999px}
+.up{color:var(--lime);background:rgba(125,255,138,.1)}.down{color:var(--red);background:rgba(255,84,112,.1)}
+.kpi{padding-bottom:62px}.kpi .spark{position:absolute;left:0;right:0;bottom:0;width:100%;height:46px;opacity:.85}
+.kpi .d{position:relative;z-index:1}
+.kpi::after{content:"";position:absolute;inset:auto -40px -60px auto;width:140px;height:140px;border-radius:50%;background:var(--glow,var(--pink));filter:blur(60px);opacity:.18}
+
+/* charts */
+svg.chart{width:100%;display:block;overflow:visible}
+.axis text{fill:var(--tx3);font-size:11px}
+.gridl{stroke:var(--line);stroke-dasharray:3 4}
+.tip{position:fixed;pointer-events:none;background:#fff;color:#130e33;padding:8px 11px;border-radius:10px;font-size:12px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transition:opacity .12s;z-index:50;white-space:nowrap}
+.tip b{display:block;font-size:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--tx2);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* bars list */
+.bars .row{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;margin-bottom:11px;font-size:13px}
+.bars .rk{color:var(--tx3);font-weight:700}
+.bars .bar{height:8px;border-radius:99px;background:var(--bg2);margin-top:5px;overflow:hidden}
+.bars .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--violet));transform-origin:left;animation:grow .8s both}
+@keyframes grow{from{transform:scaleX(0)}}
+.bars b{font-weight:700}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;color:var(--tx3);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.8px;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+.tbl th.r,.tbl td.r{text-align:right}
+.tbl td{padding:11px 10px;border-bottom:1px solid rgba(44,37,96,.6)}
+.tbl tr:hover td{background:rgba(255,255,255,.025)}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.p-Fã{background:rgba(255,62,165,.15);color:var(--pink)}.p-Recorrente{background:rgba(34,228,255,.13);color:var(--cyan)}
+.p-Novo{background:rgba(125,255,138,.12);color:var(--lime)}.p-Sumido{background:rgba(255,138,61,.14);color:var(--orange)}
+.roas{font-weight:800}.roas.g{color:var(--lime)}.roas.m{color:var(--yellow)}.roas.b{color:var(--red)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.search{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:11px;padding:10px 13px;font:inherit;margin-bottom:12px;outline:none}
+.search:focus{border-color:var(--pink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:650;color:var(--tx2)}
+.chips button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+
+/* funnel */
+.funnel .st{display:grid;grid-template-columns:130px 1fr 90px;gap:14px;align-items:center;margin-bottom:12px}
+.funnel .st span{color:var(--tx2);font-size:13px;font-weight:600}
+.funnel .fb{height:38px;border-radius:10px;display:flex;align-items:center;padding:0 12px;font-weight:750;font-size:14px;color:#0b0820;animation:grow .9s both;transform-origin:left}
+.funnel .pc{text-align:right;color:var(--tx3);font-size:12px}
+.funnel .pc b{display:block;color:var(--tx);font-size:14px}
+
+.insight{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.insight:last-child{border:0}
+.insight .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:16px}
+.empty{padding:30px;text-align:center;color:var(--tx3)}
+.empty b{display:block;color:var(--tx2);margin-bottom:6px}
+
+/* mobile */
+.tabbar{display:none}
+@media (max-width:1100px){.c3{grid-column:span 6}.c4,.c5,.c7,.c8{grid-column:span 12}.c6{grid-column:span 12}}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}aside{display:none}
+  main{padding:18px 14px calc(96px + var(--safe-b))}
+  h1{font-size:24px}.kpi .v{font-size:24px}.card{padding:16px}
+  .c3{grid-column:span 6}.grid{gap:12px}
+  .tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + var(--safe-b));background:rgba(23,18,58,.86);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:22px;padding:6px;z-index:40;justify-content:space-around}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:650;color:var(--tx3);padding:7px 8px;border-radius:14px;flex:1}
+  .tabbar button svg{width:22px;height:22px}
+  .tabbar button.on{color:#fff;background:rgba(255,62,165,.18)}
+  .funnel .st{grid-template-columns:86px 1fr 62px;gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><svg viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3ea5"/><stop offset="1" stop-color="#22e4ff"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="none" stroke="url(#lg)" stroke-width="3"/><ellipse cx="20" cy="20" rx="8" ry="18" fill="none" stroke="url(#lg)" stroke-width="1.5" opacity=".6"/><path d="M2 20h36M5 11h30M5 29h30" stroke="url(#lg)" stroke-width="1.2" opacity=".5"/><text x="20" y="26" text-anchor="middle" font-weight="900" font-size="17" fill="#fff">P</text></svg>
+      <div><b>KCO Dash</b><small>Pump the Jam</small></div></div>
+    <nav id="nav"></nav>
+    <div class="side-foot"><span class="dot"></span><span id="upd">—</span></div>
+  </aside>
+  <main>
+    <header class="top">
+      <div><h1 id="titulo"></h1><div class="sub" id="subt"></div></div>
+      <div class="seg" id="periodo"><button data-d="7">7 dias</button><button data-d="30" class="on">30 dias</button><button data-d="90">90 dias</button></div>
+    </header>
+    <section id="view"></section>
+  </main>
+</div>
+<nav class="tabbar" id="tabbar"></nav>
+<div class="tip" id="tip"></div>
+
+<script>
+const ICON={
+ geral:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+ loja:'<path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5zM9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+ clientes:'<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.6 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ anuncios:'<path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1zM17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+ funil:'<path d="M3 4h18l-7 9v6l-4 2v-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+};
+const TABS=[["geral","Visão geral"],["loja","Loja"],["clientes","Clientes"],["anuncios","Anúncios"],["funil","Funil"]];
+const COR=["#ff3ea5","#22e4ff","#ffd23f","#9b6bff","#7dff8a","#ff8a3d","#5ea8ff"];
+let D=null, tab=localStorage.getItem("kco-tab")||"geral", dias=30;
+try{dias=+localStorage.getItem("kco-dias")||30}catch(e){}
+
+const brl=v=>"R$ "+(v||0).toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:0});
+const brl2=v=>"R$ "+(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const int=v=>Math.round(v||0).toLocaleString("pt-BR");
+const pct=v=>(v||0).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";
+const $=s=>document.querySelector(s);
+const tip=$("#tip");
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+"px";tip.style.top=(e.clientY-tip.offsetHeight-12)+"px"}
+function hideTip(){tip.style.opacity=0}
+
+/* ---------- dados ---------- */
+async function abrir(j){
+  if(!j.cripto)return j;
+  const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  for(let tent=0;tent<5;tent++){
+    let senha=null;try{senha=localStorage.getItem("kco-senha")}catch(e){}
+    if(!senha)senha=await pedirSenha(tent>0);
+    try{const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(senha),"PBKDF2",false,["deriveKey"]);
+      const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b(j.sal),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+      const out=await crypto.subtle.decrypt({name:"AES-GCM",iv:b(j.iv)},k,b(j.dados));
+      try{localStorage.setItem("kco-senha",senha)}catch(e){}
+      return JSON.parse(new TextDecoder().decode(out))}
+    catch(e){try{localStorage.removeItem("kco-senha")}catch(_){}}
+  }
+  throw new Error("senha")
+}
+function pedirSenha(erro){return new Promise(ok=>{
+  const v=$("#view");v.innerHTML=`<div class="card" style="max-width:380px;margin:12vh auto;text-align:center"><img src="icone.svg" width="64" style="margin-bottom:12px;border-radius:14px"><h3 style="justify-content:center;font-size:18px;color:#fff">Painel protegido</h3><p class="sub" style="margin-bottom:16px">Digite a senha do KCO Dash. Ela fica salva neste aparelho.</p><input class="search" id="pw" type="password" placeholder="Senha" autocomplete="current-password">${erro?'<p style="color:var(--red);font-size:13px;margin-bottom:10px">Senha incorreta</p>':""}<button id="ent" style="width:100%;padding:12px;border-radius:11px;background:linear-gradient(90deg,var(--pink),var(--violet));font-weight:750">Entrar</button></div>`;
+  const go=()=>ok($("#pw").value);$("#ent").onclick=go;$("#pw").onkeydown=e=>{if(e.key==="Enter")go()};$("#pw").focus()})}
+async function carregar(){
+  if(window.__DADOS__){D=window.__DADOS__;return}
+  try{const r=await fetch("dados/dados.json?"+Date.now());D=await abrir(await r.json());
+    if(!D.loja&&!D.anuncios){const r2=await fetch("dados/demo.json");D=await r2.json()}}
+  catch(e){const r2=await fetch("dados/demo.json");D=await r2.json()}
+}
+const corte=()=>{const d=new Date();d.setDate(d.getDate()-dias);return d.toISOString().slice(0,10)};
+const corteAnt=()=>{const d=new Date();d.setDate(d.getDate()-2*dias);return d.toISOString().slice(0,10)};
+function janela(serie){const c=corte();return(serie||[]).filter(s=>s.dia>=c)}
+function anterior(serie){const c=corte(),a=corteAnt();return(serie||[]).filter(s=>s.dia>=a&&s.dia<c)}
+const soma=(a,k)=>a.reduce((t,x)=>t+(x[k]||0),0);
+function delta(at,an){if(!an)return"";const p=(at-an)/an*100;return`<span class="d ${p>=0?"up":"down"}">${p>=0?"▲":"▼"} ${pct(Math.abs(p))} <span style="opacity:.6;font-weight:600">vs. anterior</span></span>`}
+
+/* ---------- gráficos SVG ---------- */
+function spark(vals,cor){if(!vals.length)return"";const w=200,h=56,mx=Math.max(...vals)||1;
+  const p=vals.map((v,i)=>[i/(vals.length-1||1)*w,h-v/mx*(h-8)-2]);
+  const d="M"+p.map(q=>q.join(",")).join(" L");
+  return`<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="s${cor.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${cor}" stop-opacity=".35"/><stop offset="1" stop-color="${cor}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w},${h} L0,${h}Z" fill="url(#s${cor.slice(1)})"/><path d="${d}" fill="none" stroke="${cor}" stroke-width="2"/></svg>`}
+
+function linha(id,series,{fmt=brl,h=240}={}){
+  const el=document.getElementById(id);if(!el)return;const W=el.clientWidth||600,H=h,pl=48,pr=12,pt=12,pb=26;
+  const n=series[0].vals.length;if(!n){el.innerHTML='<div class="empty">Sem dados no período</div>';return}
+  const raw=Math.max(...series.flatMap(s=>s.vals))||1;const st0=Math.pow(10,Math.floor(Math.log10(raw/4)));const stp=[1,2,2.5,5,10].map(m=>m*st0).find(x=>x*4>=raw);const mx=stp*4;
+  const X=i=>pl+i/(n-1||1)*(W-pl-pr),Y=v=>pt+(1-v/mx)*(H-pt-pb);
+  let g="";for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line class="gridl" x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${v>=1000?(v/1000).toFixed(v>=10000?0:1)+"k":Math.round(v)}</text>`}
+  const lbl=series[0].labels,step=Math.ceil(n/6);
+  for(let i=0;i<n;i+=step)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${lbl[i].slice(8,10)}/${lbl[i].slice(5,7)}</text>`;
+  let paths="";series.forEach((s,si)=>{const d="M"+s.vals.map((v,i)=>X(i)+","+Y(v)).join(" L");
+    if(si===0)paths+=`<defs><linearGradient id="a${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.cor}" stop-opacity=".32"/><stop offset="1" stop-color="${s.cor}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${X(n-1)},${Y(0)} L${X(0)},${Y(0)}Z" fill="url(#a${id})"/>`;
+    paths+=`<path d="${d}" fill="none" stroke="${s.cor}" stroke-width="2.4" stroke-linejoin="round" ${si?'stroke-dasharray="5 5"':''} style="stroke-dashoffset:0"/>`});
+  el.innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" height="${H}"><g class="axis">${g}</g>${paths}<line id="cr${id}" y1="${pt}" y2="${H-pb}" stroke="#fff" stroke-opacity=".25" style="display:none"/><g id="dt${id}"></g><rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent"/></svg>`;
+  const svg=el.querySelector("svg"),cr=el.querySelector("#cr"+id),dt=el.querySelector("#dt"+id);
+  const mv=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(n-1,Math.round((x-pl)/(W-pl-pr)*(n-1))));
+    cr.style.display="";cr.setAttribute("x1",X(i));cr.setAttribute("x2",X(i));
+    dt.innerHTML=series.map(s=>`<circle cx="${X(i)}" cy="${Y(s.vals[i])}" r="5" fill="${s.cor}" stroke="#0b0820" stroke-width="2"/>`).join("");
+    const d=lbl[i];showTip(e,`${d.slice(8,10)}/${d.slice(5,7)}`+series.map(s=>`<b style="color:${s.cor==="#ffd23f"?"#b48a00":s.cor}">${s.nome}: ${(s.fmt||fmt)(s.vals[i])}</b>`).join(""))};
+  svg.addEventListener("pointermove",mv);svg.addEventListener("pointerleave",()=>{hideTip();cr.style.display="none";dt.innerHTML=""});
+}
+
+function rosca(id,obj,fmt=int){const el=document.getElementById(id);if(!el)return;
+  const ent=Object.entries(obj).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);const tot=ent.reduce((t,e)=>t+e[1],0)||1;
+  let a=-Math.PI/2,arcs="";const R=70,r=48,c=90;
+  ent.forEach(([k,v],i)=>{const a2=a+v/tot*Math.PI*2-0.02,big=a2-a>Math.PI?1:0;
+    const p=(ang,rad)=>[c+rad*Math.cos(ang),c+rad*Math.sin(ang)];const[x1,y1]=p(a,R),[x2,y2]=p(a2,R),[x3,y3]=p(a2,r),[x4,y4]=p(a,r);
+    arcs+=`<path data-k="${k}" data-v="${v}" d="M${x1},${y1}A${R},${R} 0 ${big} 1 ${x2},${y2}L${x3},${y3}A${r},${r} 0 ${big} 0 ${x4},${y4}Z" fill="${COR[i%COR.length]}" style="transition:.2s;cursor:pointer"/>`;a=a2+0.02});
+  el.innerHTML=`<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 180 180" width="160" height="160">${arcs}<text x="90" y="86" text-anchor="middle" fill="#a9a3cf" font-size="11">total</text><text x="90" y="106" text-anchor="middle" fill="#fff" font-size="${fmt(tot).length>8?14:18}" font-weight="800">${fmt(tot)}</text></svg>
+  <div style="flex:1;min-width:130px">${ent.map(([k,v],i)=>`<div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${COR[i%COR.length]};margin-right:8px"></i>${k}</span><b class="num">${pct(v/tot*100)}</b></div>`).join("")}</div></div>`;
+  el.querySelectorAll("path").forEach(p=>{p.onpointermove=e=>{p.style.opacity=.8;showTip(e,`${p.dataset.k}<b>${fmt(+p.dataset.v)} · ${pct(p.dataset.v/tot*100)}</b>`)};p.onpointerleave=()=>{p.style.opacity=1;hideTip()}})}
+
+function colunas(id,obj,cor="#22e4ff"){const el=document.getElementById(id);if(!el)return;
+  const ent=Object.entries(obj),mx=Math.max(...ent.map(e=>e[1]))||1,tot=ent.reduce((t,e)=>t+e[1],0)||1;
+  el.innerHTML=`<div style="display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:20px">${ent.map(([k,v])=>`<div style="flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:flex-end" title="${k}: ${v}"><div style="font-size:12px;font-weight:750;margin-bottom:6px" class="num">${pct(v/tot*100)}</div><div style="height:${v/mx*100}%;min-height:4px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,${cor},${cor}33);animation:up .7s both"></div><div style="margin-top:8px;font-weight:750;color:var(--tx2)">${k}</div></div>`).join("")}</div>`}
+
+function barras(lista,campo,rotulo,fmt=int){const mx=Math.max(...lista.map(x=>x[campo]))||1;
+  return`<div class="bars">${lista.map((x,i)=>`<div class="row"><span class="rk">${i+1}</span><div><div style="display:flex;justify-content:space-between;gap:8px"><span>${x[rotulo]}</span><b class="num">${fmt(x[campo])}</b></div><div class="bar"><i style="width:${x[campo]/mx*100}%;animation-delay:${i*40}ms"></i></div></div><span></span></div>`).join("")}</div>`}
+
+/* ---------- telas ---------- */
+function kpi(l,v,d,sp,cor){return`<div class="card kpi c3" style="--glow:${cor}"><div class="l">${l}</div><div class="v num">${v}</div>${d||""}${sp||""}</div>`}
+
+function telaGeral(){const L=D.loja,A=D.anuncios;let h=`<div class="grid">`;
+  if(L){const s=janela(L.serie_diaria),sa=anterior(L.serie_diaria);const rec=soma(s,"receita"),ped=soma(s,"pedidos");
+    const ga=A?soma(janela(A.serie_diaria),"gasto"):0,gaA=A?soma(anterior(A.serie_diaria),"gasto"):0;
+    h+=kpi("Faturamento",brl(rec),delta(rec,soma(sa,"receita")),spark(s.map(x=>x.receita),"#ff3ea5"),"#ff3ea5");
+    h+=kpi("Pedidos",int(ped),delta(ped,soma(sa,"pedidos")),spark(s.map(x=>x.pedidos),"#22e4ff"),"#22e4ff");
+    h+=kpi("Ticket médio",brl2(ped?rec/ped:0),delta(ped?rec/ped:0,soma(sa,"pedidos")?soma(sa,"receita")/soma(sa,"pedidos"):0),"","#ffd23f");
+    h+=kpi("ROAS geral",ga?(rec/ga).toFixed(2)+"x":"—",ga&&gaA?delta(rec/ga,soma(sa,"receita")/gaA):"",A?spark(janela(A.serie_diaria).map(x=>x.gasto),"#7dff8a"):"","#7dff8a");
+    h+=`<div class="card c8"><h3>Faturamento × investimento em anúncios <em>${dias} dias</em></h3><div id="g1"></div><div class="legend"><span><i style="background:#ff3ea5"></i>Faturamento</span>${A?'<span><i style="background:#ffd23f"></i>Investimento Meta</span>':""}</div></div>`;
+    h+=`<div class="card c4"><h3>Receita por origem <em>90 dias · 1º clique</em></h3><div id="g2"></div></div>`;
+    h+=`<div class="card c5"><h3>Estampas mais vendidas <em>unidades</em></h3>${barras(L.top_produtos.slice(0,6),"qtd","nome")}</div>`;
+    h+=`<div class="card c7"><h3>O que os números dizem</h3>${insights()}</div>`;
+  }else h+=semDados("loja");
+  h+="</div>";$("#view").innerHTML=h;
+  if(L){const s=janela(L.serie_diaria),mapa=Object.fromEntries(A?janela(A.serie_diaria).map(x=>[x.dia,x.gasto]):[]);
+    const ser=[{nome:"Faturamento",cor:"#ff3ea5",vals:s.map(x=>x.receita),labels:s.map(x=>x.dia)}];
+    if(A)ser.push({nome:"Investimento",cor:"#ffd23f",vals:s.map(x=>mapa[x.dia]||0),labels:s.map(x=>x.dia)});
+    linha("g1",ser);rosca("g2",L.receita_por_origem,brl)}}
+
+function insights(){const L=D.loja,A=D.anuncios,out=[];
+  const tops=L.top_produtos[0];if(tops)out.push(["🔥","rgba(255,62,165,.15)",`<b>${tops.nome}</b> é a estampa campeã, com ${int(tops.qtd)} unidades. Vale fazer uma variação ou um drop novo nessa linha.`]);
+  const t=Object.entries(L.tamanhos).sort((a,b)=>b[1]-a[1])[0];if(t)out.push(["📏","rgba(34,228,255,.13)",`O tamanho <b>${t[0]}</b> é o que mais vende. Use esse tamanho nas fotos e nos anúncios.`]);
+  const sum=(L.clientes||[]).filter(c=>c.segmento==="Sumido").length;if(sum)out.push(["💤","rgba(255,138,61,.14)",`<b>${sum} clientes</b> estão há mais de 60 dias sem comprar. Eles são o público ideal pra uma campanha de reativação com cupom.`]);
+  if(A){const b=[...A.campanhas].sort((a,b)=>b.roas-a.roas);const m=b[0],p=b[b.length-1];
+    out.push(["🚀","rgba(125,255,138,.12)",`A campanha <b>${m.nome}</b> dá o melhor retorno (${m.roas}x). Considere colocar mais verba nela.`]);
+    if(p.roas<2)out.push(["⚠️","rgba(255,84,112,.13)",`A campanha <b>${p.nome}</b> está com ROAS de ${p.roas}x, abaixo do ponto de equilíbrio. Revise o criativo e o público.`])}
+  return out.map(([i,bg,t])=>`<div class="insight"><div class="ic" style="background:${bg}">${i}</div><div>${t}</div></div>`).join("")}
+
+function telaLoja(){const L=D.loja;if(!L){$("#view").innerHTML=`<div class="grid">${semDados("loja")}</div>`;return}
+  const s=janela(L.serie_diaria);
+  $("#view").innerHTML=`<div class="grid">
+  <div class="card c12"><h3>Pedidos por dia <em>${dias} dias</em></h3><div id="l1"></div></div>
+  <div class="card c6"><h3>Ranking de estampas <em>unidades · ${D.janela_dias} dias</em></h3>${barras(L.top_produtos,"qtd","nome")}</div>
+  <div class="card c6"><h3>Vendas por tecido</h3><div id="l2"></div><h3 style="margin-top:22px">Grade de tamanhos</h3><div id="l3"></div></div>
+  <div class="card c12"><h3>Cupons e promoções</h3><div class="scroll"><table class="tbl"><thead><tr><th>Cupom</th><th class="r">Usos</th><th class="r">Receita gerada</th><th class="r">Receita por uso</th></tr></thead><tbody>
+  ${L.cupons.map(c=>`<tr><td><b>${c.codigo}</b></td><td class="r num">${int(c.usos)}</td><td class="r num">${brl(c.receita)}</td><td class="r num">${brl2(c.receita/c.usos)}</td></tr>`).join("")||'<tr><td colspan=4 class="empty">Nenhum cupom usado</td></tr>'}</tbody></table></div></div></div>`;
+  linha("l1",[{nome:"Pedidos",cor:"#22e4ff",vals:s.map(x=>x.pedidos),labels:s.map(x=>x.dia),fmt:int}],{fmt:int});
+  rosca("l2",L.tecidos);colunas("l3",L.tamanhos)}
+
+let filtroSeg="Todos",busca="",ordem="gasto";
+function telaClientes(){const L=D.loja;if(!L){$("#view").innerHTML=`<div class="grid">${semDados("loja")}</div>`;return}
+  const cl=L.clientes||[],cont={};cl.forEach(c=>cont[c.segmento]=(cont[c.segmento]||0)+1);
+  const seg=["Todos","Fã","Recorrente","Novo","Sumido"];
+  const vis=cl.filter(c=>(filtroSeg==="Todos"||c.segmento===filtroSeg)&&(c.nome+c.email).toLowerCase().includes(busca.toLowerCase())).sort((a,b)=>ordem==="nome"?a.nome.localeCompare(b.nome):b[ordem]-a[ordem]);
+  const ltv=cl.length?soma(cl,"gasto")/cl.length:0;
+  $("#view").innerHTML=`<div class="grid">
+  ${kpi("Clientes no período",int(L.kpis.clientes),"","","#22e4ff")}
+  ${kpi("Compraram 2+ vezes",int(L.kpis.recorrentes),`<span class="d up">${pct(L.kpis.recorrentes/L.kpis.clientes*100)} da base</span>`,"","#ff3ea5")}
+  ${kpi("Valor médio por cliente",brl2(ltv),"","","#ffd23f")}
+  ${kpi("Para reativar",int(cont.Sumido||0),`<span class="d down">60+ dias sem comprar</span>`,"","#ff8a3d")}
+  <div class="card c4"><h3>Segmentos</h3><div id="cs"></div></div>
+  <div class="card c8"><h3>Base de clientes <em>${vis.length} pessoas</em></h3>
+  <input class="search" id="busca" placeholder="Buscar por nome ou e-mail…" value="${busca}">
+  <div class="chips">${seg.map(s=>`<button data-s="${s}" class="${s===filtroSeg?"on":""}">${s}${s!=="Todos"?` · ${cont[s]||0}`:""}</button>`).join("")}</div>
+  <div class="scroll" style="max-height:440px;overflow-y:auto"><table class="tbl"><thead><tr><th data-o="nome">Cliente</th><th>Segmento</th><th class="r" data-o="pedidos">Pedidos</th><th class="r" data-o="gasto">Gasto ▾</th><th class="r" data-o="dias_sem_comprar">Última compra</th></tr></thead><tbody>
+  ${vis.map(c=>`<tr><td><b>${c.nome}</b><div style="color:var(--tx3);font-size:12px">${c.email}</div></td><td><span class="pill p-${c.segmento}">${c.segmento}</span></td><td class="r num">${c.total_historico||c.pedidos}</td><td class="r num">${brl(c.gasto)}</td><td class="r num" style="color:${c.dias_sem_comprar>60?"var(--orange)":"var(--tx2)"}">há ${c.dias_sem_comprar}d</td></tr>`).join("")}</tbody></table></div>
+  <button id="csv" style="margin-top:12px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;font-weight:650;font-size:13px">⬇ Exportar lista (CSV) para campanha</button></div></div>`;
+  rosca("cs",cont);
+  $("#busca").oninput=e=>{busca=e.target.value;telaClientes();const b=$("#busca");b.focus();b.setSelectionRange(busca.length,busca.length)};
+  document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{filtroSeg=b.dataset.s;telaClientes()});
+  document.querySelectorAll("th[data-o]").forEach(t=>t.onclick=()=>{ordem=t.dataset.o;telaClientes()});
+  $("#csv").onclick=()=>{const csv="nome,email,segmento,pedidos,gasto,dias_sem_comprar\n"+vis.map(c=>[c.nome,c.email,c.segmento,c.total_historico,c.gasto,c.dias_sem_comprar].join(",")).join("\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`clientes-${filtroSeg}.csv`;a.click()}}
+
+function telaAnuncios(){const A=D.anuncios;if(!A){$("#view").innerHTML=`<div class="grid">${semDados("meta")}</div>`;return}
+  const s=janela(A.serie_diaria),sa=anterior(A.serie_diaria),c=A.campanhas;
+  const g=soma(s,"gasto"),cl=soma(s,"cliques"),co=soma(s,"compras");const rec=soma(c,"receita"),gt=soma(c,"gasto");
+  $("#view").innerHTML=`<div class="grid">
+  ${kpi("Investimento",brl(g),delta(g,soma(sa,"gasto")),spark(s.map(x=>x.gasto),"#ffd23f"),"#ffd23f")}
+  ${kpi("Cliques",int(cl),delta(cl,soma(sa,"cliques")),spark(s.map(x=>x.cliques),"#22e4ff"),"#22e4ff")}
+  ${kpi("Custo por compra",co?brl2(g/co):"—",delta(co?g/co:0,soma(sa,"compras")?soma(sa,"gasto")/soma(sa,"compras"):0).replace("up","tmp").replace("down","up").replace("tmp","down"),"","#9b6bff")}
+  ${kpi("ROAS das campanhas",gt?(rec/gt).toFixed(2)+"x":"—","","","#7dff8a")}
+  <div class="card c12"><h3>Investimento × cliques por dia</h3><div id="a1"></div><div class="legend"><span><i style="background:#ffd23f"></i>Investimento</span><span><i style="background:#22e4ff"></i>Cliques</span></div></div>
+  <div class="card c12"><h3>Campanhas <em>${D.janela_dias} dias</em></h3><div class="scroll"><table class="tbl" id="tc"><thead><tr><th>Campanha</th><th class="r">Investido</th><th class="r">Impressões</th><th class="r">CTR</th><th class="r">CPC</th><th class="r">Compras</th><th class="r">Receita</th><th class="r">ROAS</th></tr></thead><tbody>
+  ${c.map(x=>`<tr><td><b>${x.nome}</b></td><td class="r num">${brl(x.gasto)}</td><td class="r num">${int(x.impressoes)}</td><td class="r num">${pct(x.ctr)}</td><td class="r num">${brl2(x.cpc)}</td><td class="r num">${int(x.compras)}</td><td class="r num">${brl(x.receita)}</td><td class="r"><span class="roas ${x.roas>=3?"g":x.roas>=2?"m":"b"}">${x.roas.toFixed(1)}x</span></td></tr>`).join("")}</tbody></table></div>
+  <div class="legend"><span><i style="background:var(--lime)"></i>ROAS 3x ou mais: escalar</span><span><i style="background:var(--yellow)"></i>2x a 3x: otimizar</span><span><i style="background:var(--red)"></i>abaixo de 2x: revisar</span></div></div></div>`;
+  linha("a1",[{nome:"Investimento",cor:"#ffd23f",vals:s.map(x=>x.gasto),labels:s.map(x=>x.dia),fmt:brl},{nome:"Cliques",cor:"#22e4ff",vals:s.map(x=>x.cliques),labels:s.map(x=>x.dia),fmt:int}])}
+
+function telaFunil(){const A=D.anuncios,T=D.trafego,L=D.loja;
+  const imp=A?soma(A.campanhas,"impressoes"):0,cli=A?soma(A.campanhas,"cliques"):0,ses=T?T.sessoes:0,car=T?T.carrinho:(A?soma(A.campanhas,"carrinho"):0),ped=L?L.kpis.pedidos:0;
+  const et=[["Impressões",imp,"#9b6bff"],["Cliques",cli,"#22e4ff"],["Visitas no site",ses,"#5ea8ff"],["Carrinho",car,"#ffd23f"],["Compras",ped,"#ff3ea5"]].filter(e=>e[1]>0);
+  const mx=Math.log10(et[0]?.[1]||10);
+  $("#view").innerHTML=`<div class="grid"><div class="card c7 funnel"><h3>Funil de vendas <em>${D.janela_dias} dias · escala proporcional</em></h3>
+  ${et.map((e,i)=>`<div class="st"><span>${e[0]}</span><div class="fb num" style="width:${Math.max(18,Math.log10(e[1])/mx*100)}%;background:${e[2]};animation-delay:${i*90}ms">${int(e[1])}</div><div class="pc">${i?(e[1]>et[i-1][1]?`<b>—</b>fontes diferentes`:`<b>${pct(e[1]/et[i-1][1]*100)}</b>da etapa anterior`):""}</div></div>`).join("")||'<div class="empty">Conecte Meta e GA4 para ver o funil completo</div>'}</div>
+  <div class="card c5"><h3>Sessões por fonte <em>GA4</em></h3>${T?barras(T.fontes,"sessoes","fonte"):'<div class="empty"><b>GA4 não conectado</b>Adicione os secrets do GA4 para ver de onde vem o tráfego.</div>'}</div>
+  ${T?`<div class="card c12"><h3>Conversão por fonte</h3><div class="scroll"><table class="tbl"><thead><tr><th>Fonte</th><th class="r">Sessões</th><th class="r">Carrinhos</th><th class="r">Compras</th><th class="r">Taxa de conversão</th></tr></thead><tbody>${T.fontes.map(f=>`<tr><td><b>${f.fonte}</b></td><td class="r num">${int(f.sessoes)}</td><td class="r num">${int(f.carrinho)}</td><td class="r num">${int(f.compras)}</td><td class="r num">${pct(f.compras/f.sessoes*100)}</td></tr>`).join("")}</tbody></table></div></div>`:""}</div>`}
+
+function semDados(q){const t={loja:["Shopify ainda não conectado","Adicione SHOPIFY_LOJA e SHOPIFY_TOKEN nos Secrets do GitHub. O guia está no README."],meta:["Meta Ads ainda não conectado","Adicione META_TOKEN e META_CONTA_ANUNCIOS nos Secrets do GitHub."]}[q];
+  return`<div class="card c12 empty"><b>${t[0]}</b>${t[1]}</div>`}
+
+/* ---------- navegação ---------- */
+const TELAS={geral:telaGeral,loja:telaLoja,clientes:telaClientes,anuncios:telaAnuncios,funil:telaFunil};
+const TIT={geral:["Visão <span>geral</span>","Como a loja e os anúncios estão indo"],loja:["<span>Loja</span>","Vendas, estampas, tecidos, tamanhos e cupons"],clientes:["<span>Clientes</span>","Quem compra, quem volta e quem sumiu"],anuncios:["<span>Anúncios</span>","Desempenho das campanhas na Meta"],funil:["<span>Funil</span>","Do anúncio até a compra"]};
+function render(){
+  const btn=([k,n])=>`<button data-t="${k}" class="${k===tab?"on":""}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${n}</button>`;
+  $("#nav").innerHTML=TABS.map(btn).join("");$("#tabbar").innerHTML=TABS.map(btn).join("");
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;try{localStorage.setItem("kco-tab",tab)}catch(e){};render();scrollTo({top:0,behavior:"smooth"})});
+  $("#titulo").innerHTML=TIT[tab][0]+(D.demo?'<span class="badge-demo">● Demonstração</span>':"");$("#subt").textContent=TIT[tab][1];
+  document.querySelectorAll("#periodo button").forEach(b=>b.classList.toggle("on",+b.dataset.d===dias));
+  $("#periodo").style.visibility=["funil","clientes"].includes(tab)?"hidden":"visible";
+  const dt=new Date(D.gerado_em);$("#upd").textContent="Atualizado "+dt.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  TELAS[tab]();
+}
+document.querySelectorAll("#periodo button").forEach(b=>b.onclick=()=>{dias=+b.dataset.d;try{localStorage.setItem("kco-dias",dias)}catch(e){};render()});
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(render,150)});
+carregar().then(render);
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
