@@ -203,18 +203,71 @@ def ga4_trafego():
     from google.analytics.data_v1beta.types import DateRange, Dimension, Metric, RunReportRequest
     from google.oauth2 import service_account
     cliente = BetaAnalyticsDataClient(credentials=service_account.Credentials.from_service_account_info(json.loads(cred)))
-    r = cliente.run_report(RunReportRequest(
-        property=f"properties/{prop}",
-        dimensions=[Dimension(name="sessionSource")],
-        metrics=[Metric(name="sessions"), Metric(name="addToCarts"), Metric(name="ecommercePurchases")],
-        date_ranges=[DateRange(start_date=f"{DIAS}daysAgo", end_date="today")]))
-    fontes = [{"fonte": row.dimension_values[0].value,
-               "sessoes": int(row.metric_values[0].value),
-               "carrinho": int(row.metric_values[1].value),
-               "compras": int(row.metric_values[2].value)} for row in r.rows]
+    def rel(dims, mets, limite=100):
+        r = cliente.run_report(RunReportRequest(
+            property=f"properties/{prop}", limit=limite,
+            dimensions=[Dimension(name=d) for d in dims], metrics=[Metric(name=m) for m in mets],
+            date_ranges=[DateRange(start_date=f"{DIAS}daysAgo", end_date="today")]))
+        return [([x.value for x in row.dimension_values], [float(x.value) for x in row.metric_values]) for row in r.rows]
+
+    fontes = [{"fonte": d[0], "sessoes": int(m[0]), "carrinho": int(m[1]), "compras": int(m[2])}
+              for d, m in rel(["sessionSource"], ["sessions", "addToCarts", "ecommercePurchases"])]
+    # visão geral do site: pessoas, sessões e tempo de engajamento
+    tot = rel([], ["activeUsers", "sessions", "userEngagementDuration", "screenPageViews", "engagedSessions"])
+    u, ses, eng, pv, engs = tot[0][1] if tot else (0, 0, 0, 0, 0)
+    serie = sorted([{"dia": f"{d[0][:4]}-{d[0][4:6]}-{d[0][6:]}", "pessoas": int(m[0]), "sessoes": int(m[1]),
+                     "tempo_medio_s": round(m[2] / m[1], 1) if m[1] else 0}
+                    for d, m in rel(["date"], ["activeUsers", "sessions", "userEngagementDuration"], 400)], key=lambda x: x["dia"])
+    paginas = [{"pagina": d[0], "visualizacoes": int(m[0]), "pessoas": int(m[1]),
+                "tempo_medio_s": round(m[2] / m[1], 1) if m[1] else 0}
+               for d, m in rel(["pagePath"], ["screenPageViews", "activeUsers", "userEngagementDuration"], 50)]
+    log(f"GA4: {int(u)} pessoas, {len(paginas)} páginas")
     return {"fontes": sorted(fontes, key=lambda f: -f["sessoes"])[:12],
             "sessoes": sum(f["sessoes"] for f in fontes),
-            "carrinho": sum(f["carrinho"] for f in fontes)}
+            "carrinho": sum(f["carrinho"] for f in fontes),
+            "pessoas": int(u), "visualizacoes": int(pv),
+            "tempo_medio_s": round(eng / ses, 1) if ses else 0,
+            "taxa_engajamento": round(100 * engs / ses, 1) if ses else 0,
+            "serie_diaria": serie,
+            "paginas": sorted(paginas, key=lambda p: -p["visualizacoes"])}
+
+
+# ---------------------------------------------------------------- Instagram
+def instagram():
+    token, conta = os.getenv("META_TOKEN"), os.getenv("IG_CONTA")
+    if not (token and conta):
+        log("Instagram sem credenciais (IG_CONTA) — pulando")
+        return None
+    g = "https://graph.facebook.com/v21.0"
+    perfil = requests.get(f"{g}/{conta}", params={"access_token": token,
+        "fields": "username,followers_count,media_count"}, timeout=60).json()
+    if "error" in perfil:
+        raise RuntimeError(perfil["error"].get("message"))
+    posts, url = [], f"{g}/{conta}/media"
+    params = {"access_token": token, "limit": 50,
+              "fields": "id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count,thumbnail_url,media_url"}
+    while url and len(posts) < 100:
+        d = requests.get(url, params=params, timeout=60).json()
+        posts += d.get("data", [])
+        url, params = d.get("paging", {}).get("next"), None
+    out = []
+    for m in posts:
+        ins = {}
+        for metricas in ("views,reach,saved,shares,total_interactions", "reach,saved,shares,total_interactions", "reach"):
+            r = requests.get(f"{g}/{m['id']}/insights", params={"access_token": token, "metric": metricas}, timeout=60).json()
+            if "data" in r:
+                ins = {x["name"]: (x.get("values") or [{}])[0].get("value", x.get("total_value", {}).get("value", 0)) for x in r["data"]}
+                break
+        out.append({"id": m["id"], "data": m["timestamp"][:10], "tipo": m.get("media_product_type") or m.get("media_type"),
+                    "legenda": (m.get("caption") or "")[:90], "link": m.get("permalink"),
+                    "imagem": m.get("thumbnail_url") or m.get("media_url"),
+                    "curtidas": m.get("like_count", 0), "comentarios": m.get("comments_count", 0),
+                    "visualizacoes": ins.get("views", 0), "alcance": ins.get("reach", 0),
+                    "salvos": ins.get("saved", 0), "compartilhamentos": ins.get("shares", 0),
+                    "interacoes": ins.get("total_interactions", m.get("like_count", 0) + m.get("comments_count", 0))})
+    log(f"Instagram: {len(out)} posts")
+    return {"usuario": perfil.get("username"), "seguidores": perfil.get("followers_count", 0),
+            "total_posts": perfil.get("media_count", 0), "posts": out}
 
 
 def seguro(nome, fn):
@@ -232,6 +285,7 @@ def main():
         "loja": processar_loja(pedidos) if pedidos is not None else None,
         "anuncios": seguro("meta", meta_campanhas),
         "trafego": seguro("ga4", ga4_trafego),
+        "instagram": seguro("instagram", instagram),
     }
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     bruto = json.dumps(dados, ensure_ascii=False).encode()

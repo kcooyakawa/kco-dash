@@ -1795,6 +1795,753 @@
     "carrinho": 137,
     "compras": 32
    }
+  ],
+  "pessoas": 9800,
+  "visualizacoes": 31000,
+  "tempo_medio_s": 74,
+  "taxa_engajamento": 58.2,
+  "serie_diaria": [
+   {
+    "dia": "2026-08-31",
+    "pessoas": 90,
+    "sessoes": 155,
+    "tempo_medio_s": 109
+   },
+   {
+    "dia": "2026-09-01",
+    "pessoas": 76,
+    "sessoes": 127,
+    "tempo_medio_s": 100
+   },
+   {
+    "dia": "2026-09-02",
+    "pessoas": 140,
+    "sessoes": 154,
+    "tempo_medio_s": 48
+   },
+   {
+    "dia": "2026-09-03",
+    "pessoas": 137,
+    "sessoes": 81,
+    "tempo_medio_s": 100
+   },
+   {
+    "dia": "2026-09-04",
+    "pessoas": 93,
+    "sessoes": 150,
+    "tempo_medio_s": 69
+   },
+   {
+    "dia": "2026-09-05",
+    "pessoas": 84,
+    "sessoes": 171,
+    "tempo_medio_s": 100
+   },
+   {
+    "dia": "2026-09-06",
+    "pessoas": 129,
+    "sessoes": 187,
+    "tempo_medio_s": 110
+   },
+   {
+    "dia": "2026-09-07",
+    "pessoas": 120,
+    "sessoes": 130,
+    "tempo_medio_s": 59
+   },
+   {
+    "dia": "2026-09-08",
+    "pessoas": 89,
+    "sessoes": 161,
+    "tempo_medio_s": 59
+   },
+   {
+    "dia": "2026-09-09",
+    "pessoas": 126,
+    "sessoes": 129,
+    "tempo_medio_s": 41
+   },
+   {
+    "dia": "2026-09-10",
+    "pessoas": 145,
+    "sessoes": 179,
+    "tempo_medio_s": 48
+   },
+   {
+    "dia": "2026-09-11",
+    "pessoas": 80,
+    "sessoes": 177,
+    "tempo_medio_s": 45
+   },
+   {
+    "dia": "2026-09-12",
+    "pessoas": 98,
+    "sessoes": 179,
+    "tempo_medio_s": 43
+   },
+   {
+    "dia": "2026-09-13",
+    "pessoas": 94,
+    "sessoes": 140,
+    "tempo_medio_s": 89
+   },
+   {
+    "dia": "2026-09-14",
+    "pessoas": 151,
+    "sessoes": 180,
+    "tempo_medio_s": 94
+   },
+   {
+    "dia": "2026-09-15",
+    "pessoas": 110,
+    "sessoes": 173,
+    "tempo_medio_s": 96
+   },
+   {
+    "dia": "2026-09-16",
+    "pessoas": 77,
+    "sessoes": 192,
+    "tempo_medio_s": 86
+   },
+   {
+    "dia": "2026-09-17",
+    "pessoas": 72,
+    "sessoes": 84,
+    "tempo_medio_s": 57
+   },
+   {
+    "dia": "2026-09-18",
+    "pessoas": 123,
+    "sessoes": 107,
+    "tempo_medio_s": 73
+   },
+   {
+    "dia": "2026-09-19",
+    "pessoas": 146,
+    "sessoes": 135,
+    "tempo_medio_s": 78
+   },
+   {
+    "dia": "2026-09-20",
+    "pessoas": 113,
+    "sessoes": 144,
+    "tempo_medio_s": 89
+   },
+   {
+    "dia": "2026-09-21",
+    "pessoas": 133,
+    "sessoes": 124,
+    "tempo_medio_s": 108
+   },
+   {
+    "dia": "2026-09-22",
+    "pessoas": 134,
+    "sessoes": 132,
+    "tempo_medio_s": 69
+   },
+   {
+    "dia": "2026-09-23",
+    "pessoas": 103,
+    "sessoes": 167,
+    "tempo_medio_s": 43
+   },
+   {
+    "dia": "2026-09-24",
+    "pessoas": 95,
+    "sessoes": 157,
+    "tempo_medio_s": 60
+   },
+   {
+    "dia": "2026-09-25",
+    "pessoas": 149,
+    "sessoes": 190,
+    "tempo_medio_s": 81
+   },
+   {
+    "dia": "2026-09-26",
+    "pessoas": 129,
+    "sessoes": 195,
+    "tempo_medio_s": 53
+   },
+   {
+    "dia": "2026-09-27",
+    "pessoas": 151,
+    "sessoes": 163,
+    "tempo_medio_s": 67
+   },
+   {
+    "dia": "2026-09-28",
+    "pessoas": 141,
+    "sessoes": 186,
+    "tempo_medio_s": 74
+   },
+   {
+    "dia": "2026-09-29",
+    "pessoas": 96,
+    "sessoes": 95,
+    "tempo_medio_s": 48
+   },
+   {
+    "dia": "2026-09-30",
+    "pessoas": 121,
+    "sessoes": 189,
+    "tempo_medio_s": 101
+   },
+   {
+    "dia": "2026-10-01",
+    "pessoas": 71,
+    "sessoes": 124,
+    "tempo_medio_s": 48
+   },
+   {
+    "dia": "2026-10-02",
+    "pessoas": 112,
+    "sessoes": 194,
+    "tempo_medio_s": 59
+   },
+   {
+    "dia": "2026-10-03",
+    "pessoas": 62,
+    "sessoes": 117,
+    "tempo_medio_s": 94
+   },
+   {
+    "dia": "2026-10-04",
+    "pessoas": 158,
+    "sessoes": 133,
+    "tempo_medio_s": 55
+   },
+   {
+    "dia": "2026-10-05",
+    "pessoas": 65,
+    "sessoes": 157,
+    "tempo_medio_s": 45
+   },
+   {
+    "dia": "2026-10-06",
+    "pessoas": 108,
+    "sessoes": 171,
+    "tempo_medio_s": 82
+   },
+   {
+    "dia": "2026-10-07",
+    "pessoas": 130,
+    "sessoes": 192,
+    "tempo_medio_s": 75
+   },
+   {
+    "dia": "2026-10-08",
+    "pessoas": 124,
+    "sessoes": 110,
+    "tempo_medio_s": 44
+   },
+   {
+    "dia": "2026-10-09",
+    "pessoas": 99,
+    "sessoes": 80,
+    "tempo_medio_s": 49
+   },
+   {
+    "dia": "2026-10-10",
+    "pessoas": 73,
+    "sessoes": 156,
+    "tempo_medio_s": 108
+   },
+   {
+    "dia": "2026-10-11",
+    "pessoas": 64,
+    "sessoes": 105,
+    "tempo_medio_s": 92
+   },
+   {
+    "dia": "2026-10-12",
+    "pessoas": 97,
+    "sessoes": 158,
+    "tempo_medio_s": 73
+   },
+   {
+    "dia": "2026-10-13",
+    "pessoas": 79,
+    "sessoes": 168,
+    "tempo_medio_s": 45
+   },
+   {
+    "dia": "2026-10-14",
+    "pessoas": 103,
+    "sessoes": 120,
+    "tempo_medio_s": 86
+   },
+   {
+    "dia": "2026-10-15",
+    "pessoas": 77,
+    "sessoes": 194,
+    "tempo_medio_s": 88
+   },
+   {
+    "dia": "2026-10-16",
+    "pessoas": 108,
+    "sessoes": 138,
+    "tempo_medio_s": 106
+   },
+   {
+    "dia": "2026-10-17",
+    "pessoas": 109,
+    "sessoes": 162,
+    "tempo_medio_s": 53
+   },
+   {
+    "dia": "2026-10-18",
+    "pessoas": 139,
+    "sessoes": 200,
+    "tempo_medio_s": 104
+   },
+   {
+    "dia": "2026-10-19",
+    "pessoas": 94,
+    "sessoes": 135,
+    "tempo_medio_s": 70
+   },
+   {
+    "dia": "2026-10-20",
+    "pessoas": 98,
+    "sessoes": 135,
+    "tempo_medio_s": 73
+   },
+   {
+    "dia": "2026-10-21",
+    "pessoas": 126,
+    "sessoes": 118,
+    "tempo_medio_s": 110
+   },
+   {
+    "dia": "2026-10-22",
+    "pessoas": 103,
+    "sessoes": 81,
+    "tempo_medio_s": 93
+   },
+   {
+    "dia": "2026-10-23",
+    "pessoas": 134,
+    "sessoes": 120,
+    "tempo_medio_s": 42
+   },
+   {
+    "dia": "2026-10-24",
+    "pessoas": 108,
+    "sessoes": 158,
+    "tempo_medio_s": 57
+   },
+   {
+    "dia": "2026-10-25",
+    "pessoas": 67,
+    "sessoes": 161,
+    "tempo_medio_s": 82
+   },
+   {
+    "dia": "2026-10-26",
+    "pessoas": 119,
+    "sessoes": 125,
+    "tempo_medio_s": 85
+   },
+   {
+    "dia": "2026-10-27",
+    "pessoas": 137,
+    "sessoes": 170,
+    "tempo_medio_s": 75
+   },
+   {
+    "dia": "2026-10-28",
+    "pessoas": 154,
+    "sessoes": 142,
+    "tempo_medio_s": 42
+   },
+   {
+    "dia": "2026-10-29",
+    "pessoas": 135,
+    "sessoes": 87,
+    "tempo_medio_s": 42
+   },
+   {
+    "dia": "2026-10-30",
+    "pessoas": 107,
+    "sessoes": 112,
+    "tempo_medio_s": 98
+   },
+   {
+    "dia": "2026-10-31",
+    "pessoas": 98,
+    "sessoes": 155,
+    "tempo_medio_s": 80
+   },
+   {
+    "dia": "2026-11-01",
+    "pessoas": 82,
+    "sessoes": 126,
+    "tempo_medio_s": 63
+   },
+   {
+    "dia": "2026-11-02",
+    "pessoas": 100,
+    "sessoes": 177,
+    "tempo_medio_s": 87
+   },
+   {
+    "dia": "2026-11-03",
+    "pessoas": 136,
+    "sessoes": 113,
+    "tempo_medio_s": 78
+   },
+   {
+    "dia": "2026-11-04",
+    "pessoas": 160,
+    "sessoes": 128,
+    "tempo_medio_s": 53
+   },
+   {
+    "dia": "2026-11-05",
+    "pessoas": 158,
+    "sessoes": 184,
+    "tempo_medio_s": 43
+   },
+   {
+    "dia": "2026-11-06",
+    "pessoas": 132,
+    "sessoes": 167,
+    "tempo_medio_s": 56
+   },
+   {
+    "dia": "2026-11-07",
+    "pessoas": 99,
+    "sessoes": 144,
+    "tempo_medio_s": 68
+   },
+   {
+    "dia": "2026-11-08",
+    "pessoas": 143,
+    "sessoes": 182,
+    "tempo_medio_s": 74
+   },
+   {
+    "dia": "2026-11-09",
+    "pessoas": 90,
+    "sessoes": 121,
+    "tempo_medio_s": 63
+   },
+   {
+    "dia": "2026-11-10",
+    "pessoas": 146,
+    "sessoes": 135,
+    "tempo_medio_s": 52
+   },
+   {
+    "dia": "2026-11-11",
+    "pessoas": 73,
+    "sessoes": 156,
+    "tempo_medio_s": 81
+   },
+   {
+    "dia": "2026-11-12",
+    "pessoas": 102,
+    "sessoes": 166,
+    "tempo_medio_s": 68
+   },
+   {
+    "dia": "2026-11-13",
+    "pessoas": 116,
+    "sessoes": 183,
+    "tempo_medio_s": 61
+   },
+   {
+    "dia": "2026-11-14",
+    "pessoas": 70,
+    "sessoes": 123,
+    "tempo_medio_s": 67
+   },
+   {
+    "dia": "2026-11-15",
+    "pessoas": 132,
+    "sessoes": 137,
+    "tempo_medio_s": 74
+   },
+   {
+    "dia": "2026-11-16",
+    "pessoas": 88,
+    "sessoes": 180,
+    "tempo_medio_s": 55
+   },
+   {
+    "dia": "2026-11-17",
+    "pessoas": 64,
+    "sessoes": 147,
+    "tempo_medio_s": 64
+   },
+   {
+    "dia": "2026-11-18",
+    "pessoas": 100,
+    "sessoes": 183,
+    "tempo_medio_s": 63
+   },
+   {
+    "dia": "2026-11-19",
+    "pessoas": 95,
+    "sessoes": 123,
+    "tempo_medio_s": 50
+   },
+   {
+    "dia": "2026-11-20",
+    "pessoas": 139,
+    "sessoes": 124,
+    "tempo_medio_s": 56
+   },
+   {
+    "dia": "2026-11-21",
+    "pessoas": 113,
+    "sessoes": 117,
+    "tempo_medio_s": 106
+   },
+   {
+    "dia": "2026-11-22",
+    "pessoas": 94,
+    "sessoes": 139,
+    "tempo_medio_s": 84
+   },
+   {
+    "dia": "2026-11-23",
+    "pessoas": 141,
+    "sessoes": 133,
+    "tempo_medio_s": 77
+   },
+   {
+    "dia": "2026-11-24",
+    "pessoas": 113,
+    "sessoes": 152,
+    "tempo_medio_s": 92
+   },
+   {
+    "dia": "2026-11-25",
+    "pessoas": 64,
+    "sessoes": 197,
+    "tempo_medio_s": 92
+   },
+   {
+    "dia": "2026-11-26",
+    "pessoas": 79,
+    "sessoes": 105,
+    "tempo_medio_s": 40
+   },
+   {
+    "dia": "2026-11-27",
+    "pessoas": 121,
+    "sessoes": 200,
+    "tempo_medio_s": 105
+   },
+   {
+    "dia": "2026-11-28",
+    "pessoas": 115,
+    "sessoes": 151,
+    "tempo_medio_s": 68
+   }
+  ],
+  "paginas": [
+   {
+    "pagina": "/",
+    "visualizacoes": 12000,
+    "pessoas": 7200,
+    "tempo_medio_s": 24
+   },
+   {
+    "pagina": "/collections/all",
+    "visualizacoes": 6100,
+    "pessoas": 3660,
+    "tempo_medio_s": 115
+   },
+   {
+    "pagina": "/products/club-culture",
+    "visualizacoes": 3200,
+    "pessoas": 1920,
+    "tempo_medio_s": 78
+   },
+   {
+    "pagina": "/pages/agenda",
+    "visualizacoes": 1800,
+    "pessoas": 1080,
+    "tempo_medio_s": 127
+   },
+   {
+    "pagina": "/blogs/revista",
+    "visualizacoes": 1400,
+    "pessoas": 840,
+    "tempo_medio_s": 116
+   },
+   {
+    "pagina": "/products/menino-flash",
+    "visualizacoes": 1300,
+    "pessoas": 780,
+    "tempo_medio_s": 104
+   },
+   {
+    "pagina": "/cart",
+    "visualizacoes": 900,
+    "pessoas": 540,
+    "tempo_medio_s": 115
+   }
+  ]
+ },
+ "instagram": {
+  "usuario": "pumpthejam.wear",
+  "seguidores": 1240,
+  "total_posts": 12,
+  "posts": [
+   {
+    "id": "0",
+    "data": "2026-11-28",
+    "tipo": "REELS",
+    "legenda": "Teaser PUMP THE JAM",
+    "link": "#",
+    "imagem": null,
+    "curtidas": 187,
+    "comentarios": 36,
+    "visualizacoes": 6388,
+    "alcance": 2363,
+    "salvos": 58,
+    "compartilhamentos": 5,
+    "interacoes": 361
+   },
+   {
+    "id": "1",
+    "data": "2026-11-25",
+    "tipo": "FEED",
+    "legenda": "Anatomia de um logo",
+    "link": "#",
+    "imagem": null,
+    "curtidas": 186,
+    "comentarios": 9,
+    "visualizacoes": 4806,
+    "alcance": 869,
+    "salvos": 5,
+    "compartilhamentos": 33,
+    "interacoes": 161
+   },
+   {
+    "id": "2",
+    "data": "2026-11-22",
+    "tipo": "CAROUSEL_ALBUM",
+    "legenda": "A pista nunca fechou",
+    "link": "#",
+    "imagem": null,
+    "curtidas": 260,
+    "comentarios": 38,
+    "visualizacoes": 1608,
+    "alcance": 607,
+    "salvos": 33,
+    "compartilhamentos": 8,
+    "interacoes": 147
+   },
+   {
+    "id": "3",
+    "data": "2026-11-19",
+    "tipo": "REELS",
+    "legenda": "Aumenta, que essa é a minha música",
+    "link": "#",
+    "imagem": null,
+    "curtidas": 297,
+    "comentarios": 21,
+    "visualizacoes": 4716,
+    "alcance": 662,
+    "salvos": 36,
+    "compartilhamentos": 35,
+    "interacoes": 271
+   },
+   {
+    "id": "4",
+    "data": "2026-11-16",
+    "tipo": "FEED",
+    "legenda": "Teaser PUMP THE JAM",
+    "link": "#",
+    "imagem": null,
+    "curtidas": 67,
+    "comentarios": 9,
+    "visualizacoes": 6392,
+    "alcance": 1527,
+    "salvos": 19,
+    "compartilhamentos": 35,
+    "interacoes": 304
+   },
+   {
+    "id": "5",
+    "data": "2026-11-13",
+    "tipo": "CAROUSEL_ALBUM",
+    "legenda": "Anatomia de um logo",
+    "link": "#",
+    "imagem": null,
+    "curtidas": 71,
+    "comentarios": 24,
+    "visualizacoes": 4417,
+    "alcance": 2116,
+    "salvos": 10,
+    "compartilhamentos": 35,
+    "interacoes": 121
+   },
+   {
+    "id": "6",
+    "data": "2026-11-10",
+    "tipo": "REELS",
+    "legenda": "A pista nunca fechou",
+    "link": "#",
+    "imagem": null,
+    "curtidas": 127,
+    "comentarios": 17,
+    "visualizacoes": 5285,
+    "alcance": 1552,
+    "salvos": 55,
+    "compartilhamentos": 1,
+    "interacoes": 309
+   },
+   {
+    "id": "7",
+    "data": "2026-11-07",
+    "tipo": "FEED",
+    "legenda": "Aumenta, que essa é a minha música",
+    "link": "#",
+    "imagem": null,
+    "curtidas": 244,
+    "comentarios": 5,
+    "visualizacoes": 5246,
+    "alcance": 2533,
+    "salvos": 20,
+    "compartilhamentos": 40,
+    "interacoes": 329
+   },
+   {
+    "id": "8",
+    "data": "2026-11-04",
+    "tipo": "CAROUSEL_ALBUM",
+    "legenda": "Teaser PUMP THE JAM",
+    "link": "#",
+    "imagem": null,
+    "curtidas": 256,
+    "comentarios": 5,
+    "visualizacoes": 8547,
+    "alcance": 3146,
+    "salvos": 52,
+    "compartilhamentos": 1,
+    "interacoes": 88
+   },
+   {
+    "id": "9",
+    "data": "2026-11-01",
+    "tipo": "REELS",
+    "legenda": "Anatomia de um logo",
+    "link": "#",
+    "imagem": null,
+    "curtidas": 104,
+    "comentarios": 4,
+    "visualizacoes": 2841,
+    "alcance": 908,
+    "salvos": 7,
+    "compartilhamentos": 31,
+    "interacoes": 76
+   }
   ]
  }
 }

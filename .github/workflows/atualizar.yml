@@ -24,6 +24,7 @@ jobs:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           META_CONTA_ANUNCIOS: ${{ secrets.META_CONTA_ANUNCIOS }}
           GA4_PROPRIEDADE: ${{ secrets.GA4_PROPRIEDADE }}
+          IG_CONTA: ${{ secrets.IG_CONTA }}
           DASH_SENHA: ${{ secrets.DASH_SENHA }}
           GA4_CREDENCIAIS_JSON: ${{ secrets.GA4_CREDENCIAIS_JSON }}
         run: python coletor/coletar.py

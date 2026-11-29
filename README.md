@@ -37,6 +37,11 @@ Os dados dos clientes (nomes e e-mails) são criptografados com AES-256 antes de
 2. No GA4, vá em **Administrador → Gerenciamento de acesso à propriedade** e adicione o e-mail da conta de serviço como Leitor.
 3. Crie dois secrets: `GA4_PROPRIEDADE` = o ID numérico da propriedade e `GA4_CREDENCIAIS_JSON` = o conteúdo inteiro do JSON.
 
+## 5b. Conectar o Instagram
+1. O Instagram precisa ser conta **profissional** e estar ligado a uma Página do Facebook no mesmo Business.
+2. No usuário do sistema da Meta (passo 4), atribua também a **Página** e a **conta do Instagram**, e gere o token com os escopos extras `instagram_basic`, `instagram_manage_insights`, `pages_show_list` e `pages_read_engagement`.
+3. Crie o secret `IG_CONTA` = o ID da conta do Instagram Business (aparece em Configurações do negócio → Contas do Instagram).
+
 ## 6. Rodar e instalar
 - Vá em **Actions → Atualizar KCO Dash → Run workflow** pra fazer a primeira coleta. Depois disso ele atualiza sozinho a cada hora.
 - Abra `https://kcooyakawa.github.io/kco-dash/`.
