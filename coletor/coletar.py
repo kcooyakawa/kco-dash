@@ -366,11 +366,15 @@ def facebook():
     if "error" in p:
         raise RuntimeError(p["error"].get("message"))
     pt = p.get("access_token", token)
-    d = requests.get(f"{g}/{pagina}/posts", params={"access_token": pt, "limit": 50,
-        "fields": "id,message,created_time,permalink_url,full_picture,shares,reactions.summary(true).limit(0),comments.summary(true).limit(0)"},
-        timeout=60).json()
+    campos = "id,message,created_time,permalink_url,full_picture,shares,reactions.summary(true).limit(0),comments.summary(true).limit(0)"
+    d = {}
+    for rota in ("published_posts", "posts"):
+        d = requests.get(f"{g}/{pagina}/{rota}", params={"access_token": pt, "limit": 50, "fields": campos}, timeout=60).json()
+        if "error" not in d:
+            break
     if "error" in d:
-        raise RuntimeError(d["error"].get("message"))
+        log(f"Facebook: posts indisponíveis ({d['error'].get('message','')[:80]}) — mostrando só a Página")
+        d = {}
     posts = []
     for m in d.get("data", []):
         ins = requests.get(f"{g}/{m['id']}/insights", params={"access_token": pt,
