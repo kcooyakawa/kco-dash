@@ -341,10 +341,16 @@ def shopify_sessoes():
     except Exception as e:
         log(f"Shopify sessões por origem: {e}")
         origem = []
+    try:
+        paginas = rodar(f"FROM sessions SHOW sessions GROUP BY landing_page_path SINCE -{DIAS}d UNTIL today ORDER BY sessions DESC LIMIT 25")
+    except Exception as e:
+        log(f"Shopify sessões por página: {e}")
+        paginas = []
     num = lambda v: int(float(v or 0))
     por_dia = [{"data": str(r.get("day", ""))[:10], "sessoes": num(r.get("sessions"))} for r in dia]
     log(f"Shopify sessões: {sum(x['sessoes'] for x in por_dia)}")
     return {"por_dia": por_dia, "total": sum(x["sessoes"] for x in por_dia),
+            "paginas": [{"pagina": r.get("landing_page_path") or "/", "sessoes": num(r.get("sessions"))} for r in paginas],
             "origens": [{"origem": r.get("referrer_source") or "direto", "sessoes": num(r.get("sessions"))} for r in origem]}
 
 
