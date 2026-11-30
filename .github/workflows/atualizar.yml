@@ -47,3 +47,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with: { path: "." }
       - uses: actions/deploy-pages@v4
+        id: deploy1
+        continue-on-error: true
+      - if: steps.deploy1.outcome == 'failure'
+        run: sleep 45
+      - if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
