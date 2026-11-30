@@ -1,0 +1,23 @@
+name: Testar chaves TikTok
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          K: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          S: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse
+          k, s = os.environ["K"], os.environ["S"]
+          print("key confere:", k.strip() == "sbawo0yd9aqvyasc7p", "| key com espaço:", k != k.strip(), "| key tamanho:", len(k))
+          print("secret tamanho:", len(s), "| secret com espaço/quebra:", s != s.strip())
+          d = urllib.parse.urlencode({"client_key": k.strip(), "client_secret": s.strip(), "grant_type": "client_credentials"}).encode()
+          try:
+              r = json.load(urllib.request.urlopen(urllib.request.Request("https://open.tiktokapis.com/v2/oauth/token/", d, {"Content-Type": "application/x-www-form-urlencoded"})))
+          except urllib.error.HTTPError as e:
+              r = json.load(e)
+          print("resultado:", "CHAVES OK" if "access_token" in r else r.get("error"), r.get("error_description", ""))
+          PY
