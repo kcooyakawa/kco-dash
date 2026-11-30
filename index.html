@@ -157,10 +157,11 @@ const ICON={
  site:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/>',
  fb:'<path d="M14 21v-7h2.5l.5-3H14V9.2c0-.9.3-1.5 1.6-1.5H17V5.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.7 1.4-3.7 3.9V11H8.5v3H11v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
  yt:'<rect x="3" y="6" width="18" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/>',
+ rel:'<path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
  tt:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.3 5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
  funil:'<path d="M3 4h18l-7 9v6l-4 2v-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
 };
-const TABS=[["geral","Visão geral"],["insta","Instagram"],["fb","Facebook"],["tt","TikTok"],["yt","YouTube"],["site","Site"],["loja","Loja"],["clientes","Clientes"],["anuncios","Anúncios"],["funil","Funil"]];
+const TABS=[["geral","Visão geral"],["rel","Relatório"],["insta","Instagram"],["fb","Facebook"],["tt","TikTok"],["yt","YouTube"],["site","Site"],["loja","Loja"],["clientes","Clientes"],["anuncios","Anúncios"],["funil","Funil"]];
 const COR=["#ff3ea5","#22e4ff","#ffd23f","#9b6bff","#7dff8a","#ff8a3d","#5ea8ff"];
 let D=null, tab=localStorage.getItem("kco-tab")||"geral", dias=30;
 try{dias=+localStorage.getItem("kco-dias")||30}catch(e){}
@@ -351,11 +352,57 @@ function telaSessoes(){const S=D.sessoes;let h=`<div class="grid">`+kpi("Sessõe
   h+=`<div class="card c12"><h3>Sessões por origem</h3><table class="tbl">${(S.origens||[]).map(o=>`<tr><td>${o.origem}</td><td class="r num">${int(o.sessoes)}</td></tr>`).join("")||'<tr><td class="empty">Sem dados</td></tr>'}</table></div>`;
   h+=`<div class="card c12"><h3>Sessões por dia</h3><table class="tbl">${[...S.por_dia].reverse().slice(0,30).map(o=>`<tr><td class="num">${o.data.slice(8,10)}/${o.data.slice(5,7)}</td><td class="r num">${int(o.sessoes)}</td></tr>`).join("")}</table></div></div>`;
   $("#view").innerHTML=h}
-const PRECISA={geral:["loja","anuncios","instagram","facebook","tiktok","youtube"],insta:["instagram"],fb:["facebook"],tt:["tiktok"],yt:["youtube"],site:["trafego","sessoes"],loja:["loja"],clientes:["loja"],anuncios:["anuncios"],funil:["loja"]};
+
+/* ---------- relatório com dicas (v1, regras automáticas, sem custo) ---------- */
+function telaRelatorio(){
+  const R=[],dica=(ic,tit,leitura,acao,cor)=>R.push({ic,tit,leitura,acao,cor:cor||"var(--violet)"});
+  const hoje=new Date(),d30=new Date(hoje-30*864e5).toISOString().slice(0,10);
+  const redes=[["instagram","Instagram"],["facebook","Facebook"],["tiktok","TikTok"],["youtube","YouTube"]].filter(([k])=>D[k]);
+  const eng=p=>(p.curtidas||p.reacoes||0)+(p.comentarios||0)+(p.compartilhamentos||0)+(p.salvos||0);
+  const ehCamiseta=p=>/camiseta|estampa|\btee\b|r\$|compre|drop|loja|link na bio|tamanho|oversized|prime|pima|classic/i.test(p.legenda||"");
+  const todos=redes.flatMap(([k,n])=>(D[k].posts||[]).map(p=>({...p,rede:n,eng:eng(p)})));
+  const recentes=todos.filter(p=>(p.data||"")>=d30);
+  // 1. alcance por rede
+  if(redes.length){const por=redes.map(([k,n])=>({n,v:soma((D[k].posts||[]).filter(p=>p.data>=d30),"visualizacoes"),q:(D[k].posts||[]).filter(p=>p.data>=d30).length})).sort((a,b)=>b.v-a.v);
+    const top=por[0];dica("📣","Onde você está sendo mais visto",`Nos últimos 30 dias: ${por.map(x=>`<b>${x.n}</b> ${int(x.v)} visualizações em ${x.q} post(s)`).join(" · ")}.`,
+      top.v?`Priorize o <b>${top.n}</b>: poste lá primeiro e adapte para as outras redes depois. ${por.filter(x=>x.q===0).length?`Sem posts recentes em ${por.filter(x=>x.q===0).map(x=>x.n).join(", ")} — reaproveite o mesmo vídeo (corte vertical serve para Reels, TikTok e Shorts).`:""}`:"Ainda há pouco alcance. Foque em frequência: 3 a 4 posts por semana antes de pensar em anúncio.","var(--pink)")}
+  // 2. frequência
+  const freq=recentes.length;dica("🗓️","Frequência de postagem",`${freq} post(s) somando todas as redes nos últimos 30 dias.`,
+    freq<12?"O algoritmo recompensa constância. Meta: <b>3 posts por semana</b> no Instagram/TikTok. Monte um lote de 6 a 8 vídeos curtos de uma vez (estampa sendo vestida, close do tecido, bastidor da arte).":"Boa constância. Agora teste horários diferentes e repita o formato do post que mais engajou.","var(--cyan)");
+  // 3. melhor post
+  const melhor=[...todos].sort((a,b)=>(b.eng/(b.visualizacoes||1))-(a.eng/(a.visualizacoes||1))||b.visualizacoes-a.visualizacoes)[0];
+  if(melhor)dica("🏆","Post que mais engajou",`<b>${melhor.rede}</b> · “${(melhor.legenda||"sem legenda").slice(0,60)}” — ${int(melhor.visualizacoes)} visualizações, ${int(melhor.eng)} interações (${pct(melhor.visualizacoes?melhor.eng/melhor.visualizacoes*100:0)} de engajamento).`,
+    "Faça uma <b>variação</b> desse post (mesmo gancho nos 2 primeiros segundos, outra estampa). Se for de camiseta, é o melhor candidato para impulsionar.","var(--yellow)");
+  // 4. camiseta x marca
+  const cam=todos.filter(ehCamiseta),mar=todos.filter(p=>!ehCamiseta(p));const med=(a,k)=>a.length?soma(a,k)/a.length:0;
+  dica("👕","Camiseta × institucional/teaser",`Posts de <b>camiseta</b>: ${cam.length} (média ${int(med(cam,"visualizacoes"))} views, ${int(med(cam,"eng"))} interações). Posts de <b>marca/teaser</b>: ${mar.length} (média ${int(med(mar,"visualizacoes"))} views, ${int(med(mar,"eng"))} interações).`,
+    !cam.length?"Ainda não há post de camiseta identificado (o painel reconhece pelas palavras camiseta, estampa, preço, drop, loja). Publique as estampas — são elas que você vai anunciar.":med(cam,"eng")>=med(mar,"eng")?"Os posts de camiseta engajam igual ou mais que os de marca: bom sinal para anúncio. Impulsione os 2 melhores com verba pequena (R$ 15–20/dia) por 5 dias.":"Os posts de marca engajam mais. Leve o tom deles para os posts de camiseta: história da estampa, referência anos 90, música — produto no contexto, não foto de catálogo.","#7dff8a");
+  // 5. página em breve / site
+  const T=D.trafego,S=D.sessoes;
+  if(T&&T.paginas){const eb=T.paginas.filter(p=>/password|em-?breve/i.test(p.pagina)),pes=soma(eb,"pessoas"),tot=soma(T.paginas,"pessoas");
+    const outras=T.paginas.filter(p=>!/password|em-?breve/i.test(p.pagina)).sort((a,b)=>b.visualizacoes-a.visualizacoes).slice(0,3);
+    dica("🔒","Página “Em breve” e o resto do site",`<b>${int(pes)}</b> pessoa(s) passaram pela página Em breve (sem contar você). ${outras.length?`Mais vistas depois: ${outras.map(p=>`${p.pagina} (${int(p.visualizacoes)})`).join(", ")}.`:""}`,
+      "Enquanto a loja estiver fechada, use a página Em breve para <b>capturar e-mail/WhatsApp</b> (lista de lançamento com cupom). Com a senha ligada o Google não indexa nada — abra a loja assim que tiver 4–6 estampas prontas.","var(--violet)")}
+  else if(S&&S.paginas){const eb=S.paginas.filter(p=>/password|em-?breve/i.test(p.pagina));dica("🔒","Página “Em breve”",`${int(soma(eb,"sessoes"))} visita(s) entraram pela página Em breve (inclui as suas).`,"Capture e-mail/WhatsApp nessa página enquanto a loja não abre.","var(--violet)")}
+  // 6. origem
+  const F=(T&&T.fontes)||(S&&S.origens)||[];if(F.length){const f=[...F].sort((a,b)=>(b.sessoes||0)-(a.sessoes||0));const nome=x=>x.fonte||x.origem;
+    dica("🧭","De onde vêm as visitas",`Principais origens: ${f.slice(0,4).map(x=>`${nome(x)} (${int(x.sessoes)})`).join(", ")}.`,
+      /instagram|ig|facebook|tiktok|youtube/i.test(nome(f[0])||"")?"A rede social já é sua maior porta de entrada: coloque link direto para a estampa (não só para a home) e use UTM em cada post para saber qual trouxe a visita.":"Ainda pouco tráfego vindo das redes. Coloque o link da loja na bio de todas as redes e nos stories com figurinha de link.","var(--cyan)")}
+  // 7. vendas e conversão
+  const L=D.loja;if(L&&L.serie_diaria){const s=L.serie_diaria.filter(x=>(x.dia||"")>=d30),ped=soma(s,"pedidos"),rec=soma(s,"receita"),ses=(T&&T.sessoes)||(S&&S.total)||0;
+    const conv=ses?ped/ses*100:0;dica("🛒","Vendas e conversão",`${int(ped)} pedido(s), ${brl(rec)} nos últimos 30 dias. Conversão aproximada: ${pct(conv)} das visitas.`,
+      ped<3?"Normal para pré-lançamento. Antes de investir em anúncio, garanta: fotos com pessoa vestindo, tabela de medidas, prazo claro e frete visível já na página do produto.":conv<1?"Abaixo de 1%: revise a página de produto (fotos vestidas, prova social, frete) antes de aumentar tráfego.":"Conversão saudável — é hora de escalar o tráfego pago nos produtos campeões.","var(--pink)")}
+  // 8. anúncios
+  const A=D.anuncios;if(A){const c=A.campanhas||[];if(!c.length)dica("💸","Anúncios",`Nenhuma campanha ativa no período.`,`Quando for anunciar, use só posts de camiseta. Comece com o post de camiseta que mais engajou${cam.length?"":" (publique um primeiro)"}, objetivo <b>Vendas</b>, público aberto 18–40, R$ 20/dia por 7 dias, e só então teste outro criativo.`,"var(--yellow)");
+    else{const b=[...c].sort((a,b)=>(b.roas||0)-(a.roas||0));dica("💸","Anúncios",`${c.length} campanha(s). Melhor ROAS: <b>${b[0].nome}</b> (${(b[0].roas||0).toFixed(1)}x). Pior: ${b[b.length-1].nome} (${(b[b.length-1].roas||0).toFixed(1)}x).`,"Corte o que está abaixo de 2x de ROAS e passe a verba para a campanha campeã, subindo no máximo 20% a cada 3 dias.","var(--yellow)")}}
+  let h=`<div class="grid"><div class="card c12" style="padding:18px 20px"><div class="sub" style="margin:0">Relatório gerado automaticamente a partir dos números do painel · atualiza junto com o robô · ${hoje.toLocaleDateString("pt-BR")}</div></div>`;
+  h+=R.map(r=>`<div class="card c6" style="border-left:3px solid ${r.cor}"><h3><span>${r.ic}&nbsp; ${r.tit}</span></h3><p style="font-size:14px;line-height:1.55;color:var(--tx)">${r.leitura}</p><p style="font-size:14px;line-height:1.55;margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--tx)"><b style="color:${r.cor}">O que fazer →</b> ${r.acao}</p></div>`).join("");
+  $("#view").innerHTML=h+`</div>`}
+const PRECISA={rel:["loja","anuncios","instagram","facebook","tiktok","youtube","trafego","sessoes"],geral:["loja","anuncios","instagram","facebook","tiktok","youtube"],insta:["instagram"],fb:["facebook"],tt:["tiktok"],yt:["youtube"],site:["trafego","sessoes"],loja:["loja"],clientes:["loja"],anuncios:["anuncios"],funil:["loja"]};
 const NOMES={loja:"Shopify",anuncios:"Meta Ads",instagram:"Instagram",facebook:"Página do Facebook",tiktok:"TikTok",youtube:"YouTube",trafego:"GA4",sessoes:"Shopify"};
 function naoConectado(){const f=[...new Set(PRECISA[tab].map(k=>NOMES[k]))].join(" ou ");$("#view").innerHTML=`<div class="card" style="max-width:520px;margin:10vh auto;text-align:center"><h3 style="justify-content:center;color:#fff">Ainda não conectado</h3><p class="sub">Esta aba mostra só números reais. Falta conectar: <b>${f}</b>.</p></div>`}
-const TELAS={fb:()=>telaRede("facebook"),tt:()=>telaRede("tiktok"),yt:()=>telaRede("youtube"),geral:telaGeral,insta:telaInsta,site:telaSite,loja:telaLoja,clientes:telaClientes,anuncios:telaAnuncios,funil:telaFunil};
-const TIT={geral:["Visão <span>geral</span>","Como a loja e os anúncios estão indo"],loja:["<span>Loja</span>","Vendas, estampas, tecidos, tamanhos e cupons"],clientes:["<span>Clientes</span>","Quem compra, quem volta e quem sumiu"],anuncios:["<span>Anúncios</span>","Desempenho das campanhas na Meta"],funil:["<span>Funil</span>","Do anúncio até a compra"],fb:["<span>Facebook</span>","Página: alcance e interações por post"],tt:["<span>TikTok</span>","Visualizações e interações por vídeo"],yt:["<span>YouTube</span>","Inscritos, visualizações e curtidas por vídeo"],insta:["<span>Instagram</span>","Alcance, visualizações e interações por post"],site:["<span>Site</span>","Quem entrou, quanto tempo ficou e o que viu"]};
+const TELAS={rel:telaRelatorio,fb:()=>telaRede("facebook"),tt:()=>telaRede("tiktok"),yt:()=>telaRede("youtube"),geral:telaGeral,insta:telaInsta,site:telaSite,loja:telaLoja,clientes:telaClientes,anuncios:telaAnuncios,funil:telaFunil};
+const TIT={rel:["<span>Relatório</span>","Leituras e o que fazer a partir dos números"],geral:["Visão <span>geral</span>","Como a loja e os anúncios estão indo"],loja:["<span>Loja</span>","Vendas, estampas, tecidos, tamanhos e cupons"],clientes:["<span>Clientes</span>","Quem compra, quem volta e quem sumiu"],anuncios:["<span>Anúncios</span>","Desempenho das campanhas na Meta"],funil:["<span>Funil</span>","Do anúncio até a compra"],fb:["<span>Facebook</span>","Página: alcance e interações por post"],tt:["<span>TikTok</span>","Visualizações e interações por vídeo"],yt:["<span>YouTube</span>","Inscritos, visualizações e curtidas por vídeo"],insta:["<span>Instagram</span>","Alcance, visualizações e interações por post"],site:["<span>Site</span>","Quem entrou, quanto tempo ficou e o que viu"]};
 
 const tempo=s=>{s=Math.round(s||0);return s<60?s+"s":Math.floor(s/60)+"min "+(s%60)+"s"};
 function telaSite(){const T=D.trafego;if(!T||T.pessoas===undefined){if(D.sessoes)return telaSessoes();$("#view").innerHTML=`<div class="grid">${semDados("ga4")}</div>`;return}
