@@ -41,6 +41,7 @@ nav button.on{background:linear-gradient(90deg,rgba(255,62,165,.22),rgba(34,228,
 .side-foot .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:6px;box-shadow:0 0 10px var(--lime)}
 
 main{padding:28px 34px 60px;max-width:1440px;width:100%}
+.btn-atu{padding:9px 14px;border-radius:11px;background:linear-gradient(90deg,var(--pink),var(--violet));font-weight:700;font-size:13px;color:#fff;white-space:nowrap}.btn-atu:disabled{opacity:.6;cursor:wait}
 header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
 h1{font-size:30px;letter-spacing:-.5px;font-weight:750}
 h1 span{color:inherit}
@@ -139,7 +140,7 @@ svg.chart{width:100%;display:block;overflow:visible}
   <main>
     <header class="top">
       <div><h1 id="titulo"></h1><div class="sub" id="subt"></div></div>
-      <div class="seg" id="periodo"><button data-d="7">7 dias</button><button data-d="30" class="on">30 dias</button><button data-d="90">90 dias</button></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button id="atualizar" class="btn-atu" title="Busca os números novos agora (~1 min)">↻ Atualizar agora</button><div class="seg" id="periodo"><button data-d="7">7 dias</button><button data-d="30" class="on">30 dias</button><button data-d="90">90 dias</button></div></div>
     </header>
     <section id="view"></section>
   </main>
@@ -448,6 +449,28 @@ document.querySelectorAll("#periodo button").forEach(b=>b.onclick=()=>{dias=+b.d
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(render,150)});
 carregar().then(render);
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* ---------- botão Atualizar agora: dispara o robô no GitHub ---------- */
+const GH="https://api.github.com/repos/kcooyakawa/kco-dash/actions";
+async function atualizarAgora(){
+  const b=$("#atualizar");let tk=null;try{tk=localStorage.getItem("kco-gh")}catch(e){}
+  if(!tk){tk=prompt("Cole a chave do GitHub (só na 1ª vez neste aparelho).\nComo criar: github.com/settings/personal-access-tokens/new → repositório kco-dash → permissão Actions: Read and write.");if(!tk)return;tk=tk.trim();try{localStorage.setItem("kco-gh",tk)}catch(e){}}
+  const h={Authorization:"Bearer "+tk,Accept:"application/vnd.github+json"};
+  const fim=t=>{b.textContent=t;setTimeout(()=>{b.textContent="↻ Atualizar agora";b.disabled=false},4000)};
+  b.disabled=true;b.textContent="Chamando o robô…";const t0=new Date(Date.now()-5000).toISOString();
+  const r=await fetch(GH+"/workflows/atualizar.yml/dispatches",{method:"POST",headers:h,body:JSON.stringify({ref:"main"})}).catch(()=>null);
+  if(!r||r.status===401||r.status===403||r.status===404){try{localStorage.removeItem("kco-gh")}catch(e){}return fim("Chave inválida — tente de novo")}
+  if(!r.ok)return fim("Erro "+r.status);
+  for(let i=0;i<40;i++){await new Promise(z=>setTimeout(z,6000));
+    b.textContent="Coletando… "+(i+1)*6+"s";
+    const l=await fetch(GH+"/runs?event=workflow_dispatch&per_page=1&created=>="+t0,{headers:h}).then(x=>x.json()).catch(()=>({}));
+    const run=(l.workflow_runs||[])[0];
+    if(run&&run.status==="completed"){
+      if(run.conclusion!=="success")return fim("O robô falhou");
+      b.textContent="Publicando…";await new Promise(z=>setTimeout(z,20000));
+      await carregar();render();return fim("✓ Atualizado")}}
+  fim("Demorou — recarregue em 1 min")}
+$("#atualizar").onclick=atualizarAgora;
 </script>
 </body>
 </html>
