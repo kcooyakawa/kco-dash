@@ -267,7 +267,10 @@ def ga4_trafego():
                    for d, m in rel(["city"], ["activeUsers"], 10, inicio=LANCAMENTO)]
         fontes_l = [{"fonte": d[0], "pessoas": int(m[0])}
                     for d, m in rel(["sessionSource"], ["activeUsers"], 10, inicio=LANCAMENTO)]
-        lanc = {"pessoas": int(lu), "novos": int(ln), "sessoes": int(ls), "carrinho": int(lc), "compras": int(lp),
+        pags_l = [{"pagina": d[0], "pessoas": int(m[1]), "visualizacoes": int(m[0]),
+                   "tempo_medio_s": round(m[2] / m[1], 1) if m[1] else 0}
+                  for d, m in rel(["pagePath"], ["screenPageViews", "activeUsers", "userEngagementDuration"], 30, inicio=LANCAMENTO)]
+        lanc = {"paginas": sorted(pags_l, key=lambda x: -x["tempo_medio_s"]), "pessoas": int(lu), "novos": int(ln), "sessoes": int(ls), "carrinho": int(lc), "compras": int(lp),
                 "cidades": sorted(cidades, key=lambda c: -c["pessoas"]),
                 "fontes": sorted(fontes_l, key=lambda f: -f["pessoas"])}
     except Exception as e:

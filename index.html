@@ -172,6 +172,7 @@ const brl2=v=>"R$ "+(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maxim
 const int=v=>Math.round(v||0).toLocaleString("pt-BR");
 const pct=v=>(v||0).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";
 const $=s=>document.querySelector(s);
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const tip=$("#tip");
 function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+"px";tip.style.top=(e.clientY-tip.offsetHeight-12)+"px"}
 function hideTip(){tip.style.opacity=0}
@@ -264,6 +265,10 @@ function blocoLancamento(){const LL=D.lancamento,G=D.trafego&&D.trafego.lancamen
   const cid=G&&G.cidades&&G.cidades.length?barras(G.cidades.slice(0,6),"pessoas","cidade"):"<p class='sub'>Ainda sem visitantes.</p>";
   const fon=G&&G.fontes&&G.fontes.length?barras(G.fontes.slice(0,6),"pessoas","fonte"):"<p class='sub'>Ainda sem visitantes.</p>";
   const top=LL&&LL.top_produtos.length?barras(LL.top_produtos,"qtd","nome"):"<p class='sub'>Nenhuma venda ainda.</p>";
+  const nomePag=u=>{if(u==="/")return"Página inicial";const m={"/collections/all":"Todas as camisetas","/pages/agenda":"Agenda Flashback","/password":"Página de senha","/cart":"Carrinho","/pages/links":"Links (bio)","/blogs/revista":"Revista"};if(m[u])return m[u];return u.replace(/^\/(products|collections|pages|blogs)\//,"").replace(/-[a-z0-9]{5}$/,"").replace(/-/g," ")};
+  const tm=s=>s>=60?Math.floor(s/60)+" min "+String(Math.round(s%60)).padStart(2,"0")+" s":Math.round(s)+" s";
+  const pg=(G&&G.paginas||[]).filter(p=>p.pessoas>0).slice(0,10);
+  h+=`<div class="card c12" id="ondeficam" style="margin-top:12px"><h3>Onde as pessoas mais ficam <em>tempo médio por pessoa · desde ${dt}</em></h3>${pg.length?`<div class="scroll"><table class="tbl"><thead><tr><th>Página</th><th class="r">Tempo médio</th><th class="r">Pessoas</th><th class="r">Visualizações</th></tr></thead><tbody>${pg.map(p=>`<tr><td>${esc(nomePag(p.pagina))}</td><td class="r num">${tm(p.tempo_medio_s)}</td><td class="r num">${int(p.pessoas)}</td><td class="r num">${int(p.visualizacoes)}</td></tr>`).join("")}</tbody></table></div>`:"<p class='sub'>Ainda sem dados desde o lançamento — aparece na próxima atualização.</p>"}</div>`;
   h+=`<div class="grid" style="margin-top:12px"><div class="card c4"><h3>De onde são</h3>${cid}</div><div class="card c4"><h3>Como chegaram</h3>${fon}</div><div class="card c4"><h3>Camisetas vendidas</h3>${top}</div></div></div>`;
   return h}
 function telaGeral(){const L=D.loja,A=D.anuncios;let h=`<div class="grid">`+blocoLancamento();
