@@ -24,6 +24,8 @@ import requests
 DIAS = int(os.getenv("DIAS", "90"))
 AGORA = datetime.now(timezone.utc)
 INICIO = AGORA - timedelta(days=DIAS)
+LANCAMENTO = os.getenv("LANCAMENTO", "2026-12-06")  # abertura oficial da loja
+TAG_TESTE = "teste"  # pedidos/clientes com essa tag na Shopify ficam fora dos números
 SAIDA = os.path.join(os.path.dirname(__file__), "..", "dados", "dados.json")
 TECIDOS = ("Quality", "Prime", "Pima")
 TAMANHOS = ("P", "M", "G", "GG", "XGG")
@@ -71,10 +73,10 @@ def shopify_pedidos():
       orders(first:100, after:$cursor, query:$q, sortKey:CREATED_AT){
         pageInfo{hasNextPage endCursor}
         nodes{
-          id createdAt displayFinancialStatus
+          id createdAt displayFinancialStatus tags
           totalPriceSet{shopMoney{amount}}
           discountCodes
-          customer{id email firstName lastName createdAt numberOfOrders}
+          customer{id email firstName lastName createdAt numberOfOrders tags}
           customerJourneySummary{firstVisit{source utmParameters{source medium campaign}}}
           lineItems(first:50){nodes{title quantity variantTitle
             originalTotalSet{shopMoney{amount}}}}
@@ -95,8 +97,15 @@ def shopify_pedidos():
         if not bloco["pageInfo"]["hasNextPage"]:
             break
         cursor = bloco["pageInfo"]["endCursor"]
-    log(f"Shopify: {len(pedidos)} pedidos")
+    total = len(pedidos)
+    pedidos = [p for p in pedidos if not eh_teste(p)]
+    log(f"Shopify: {len(pedidos)} pedidos ({total - len(pedidos)} de teste ignorados)")
     return pedidos
+
+
+def eh_teste(p):
+    tags = [t.lower() for t in (p.get("tags") or []) + ((p.get("customer") or {}).get("tags") or [])]
+    return TAG_TESTE in tags
 
 
 def detectar(texto, opcoes):
@@ -230,11 +239,11 @@ def ga4_trafego():
     from google.analytics.data_v1beta.types import DateRange, Dimension, Metric, RunReportRequest
     from google.oauth2 import service_account
     cliente = BetaAnalyticsDataClient(credentials=service_account.Credentials.from_service_account_info(json.loads(cred)))
-    def rel(dims, mets, limite=100):
+    def rel(dims, mets, limite=100, inicio=None):
         r = cliente.run_report(RunReportRequest(
             property=f"properties/{prop}", limit=limite,
             dimensions=[Dimension(name=d) for d in dims], metrics=[Metric(name=m) for m in mets],
-            date_ranges=[DateRange(start_date=f"{DIAS}daysAgo", end_date="today")]))
+            date_ranges=[DateRange(start_date=inicio or f"{DIAS}daysAgo", end_date="today")]))
         return [([x.value for x in row.dimension_values], [float(x.value) for x in row.metric_values]) for row in r.rows]
 
     fontes = [{"fonte": d[0], "sessoes": int(m[0]), "carrinho": int(m[1]), "compras": int(m[2])}
@@ -249,6 +258,20 @@ def ga4_trafego():
                 "tempo_medio_s": round(m[2] / m[1], 1) if m[1] else 0}
                for d, m in rel(["pagePath"], ["screenPageViews", "activeUsers", "userEngagementDuration"], 50)]
     log(f"GA4: {int(u)} pessoas, {len(paginas)} páginas")
+    # desde o lançamento (o GA4 já tira o IP de casa pelo filtro de tráfego interno)
+    lanc = None
+    try:
+        lt = rel([], ["activeUsers", "newUsers", "sessions", "addToCarts", "ecommercePurchases"], inicio=LANCAMENTO)
+        lu, ln, ls, lc, lp = lt[0][1] if lt else (0, 0, 0, 0, 0)
+        cidades = [{"cidade": d[0] or "—", "pessoas": int(m[0])}
+                   for d, m in rel(["city"], ["activeUsers"], 10, inicio=LANCAMENTO)]
+        fontes_l = [{"fonte": d[0], "pessoas": int(m[0])}
+                    for d, m in rel(["sessionSource"], ["activeUsers"], 10, inicio=LANCAMENTO)]
+        lanc = {"pessoas": int(lu), "novos": int(ln), "sessoes": int(ls), "carrinho": int(lc), "compras": int(lp),
+                "cidades": sorted(cidades, key=lambda c: -c["pessoas"]),
+                "fontes": sorted(fontes_l, key=lambda f: -f["pessoas"])}
+    except Exception as e:
+        log(f"GA4 lançamento: {e}")
     return {"fontes": sorted(fontes, key=lambda f: -f["sessoes"])[:12],
             "sessoes": sum(f["sessoes"] for f in fontes),
             "carrinho": sum(f["carrinho"] for f in fontes),
@@ -256,7 +279,8 @@ def ga4_trafego():
             "tempo_medio_s": round(eng / ses, 1) if ses else 0,
             "taxa_engajamento": round(100 * engs / ses, 1) if ses else 0,
             "serie_diaria": serie,
-            "paginas": sorted(paginas, key=lambda p: -p["visualizacoes"])}
+            "paginas": sorted(paginas, key=lambda p: -p["visualizacoes"]),
+            "lancamento": lanc}
 
 
 # ---------------------------------------------------------------- Instagram
@@ -493,11 +517,25 @@ def seguro(nome, fn):
         return None
 
 
+def loja_lancamento(pedidos):
+    ps = [p for p in pedidos if p["createdAt"][:10] >= LANCAMENTO]
+    rec = sum(float(p["totalPriceSet"]["shopMoney"]["amount"]) for p in ps)
+    prod = Counter()
+    for p in ps:
+        for li in p["lineItems"]["nodes"]:
+            prod[li["title"]] += li["quantity"]
+    return {"desde": LANCAMENTO, "pedidos": len(ps), "receita": round(rec, 2),
+            "ticket_medio": round(rec / len(ps), 2) if ps else 0,
+            "clientes": len({(p.get("customer") or {}).get("id") for p in ps if p.get("customer")}),
+            "top_produtos": [{"nome": k, "qtd": v} for k, v in prod.most_common(5)]}
+
+
 def main():
     pedidos = seguro("shopify", shopify_pedidos)
     dados = {
         "gerado_em": AGORA.isoformat(), "janela_dias": DIAS, "demo": False,
         "loja": processar_loja(pedidos) if pedidos is not None else None,
+        "lancamento": loja_lancamento(pedidos) if pedidos is not None else None,
         "anuncios": seguro("meta", meta_campanhas),
         "trafego": seguro("ga4", ga4_trafego),
         "instagram": seguro("instagram", instagram),

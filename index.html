@@ -253,7 +253,20 @@ function barras(lista,campo,rotulo,fmt=int){const mx=Math.max(...lista.map(x=>x[
 /* ---------- telas ---------- */
 function kpi(l,v,d,sp,cor){return`<div class="card kpi c3" style="--glow:${cor}"><div class="l">${l}</div><div class="v num">${v}</div>${d||""}${sp||""}</div>`}
 
-function telaGeral(){const L=D.loja,A=D.anuncios;let h=`<div class="grid">`;
+function blocoLancamento(){const LL=D.lancamento,G=D.trafego&&D.trafego.lancamento;if(!LL&&!G)return"";
+  const desde=(LL&&LL.desde)||"2026-12-06",dt=desde.split("-").reverse().slice(0,2).join("/");
+  let h=`<div class="card c12" id="lancamento" style="--glow:#9b6bff"><h3>Desde o lançamento <em>a partir de ${dt} · sem testes e sem o IP de casa</em></h3><div class="grid" style="margin-top:12px">`;
+  h+=kpi("Visitantes reais",G?int(G.pessoas):"—",G?`<span class='d' style='color:var(--tx3)'>${int(G.novos)} novos · GA4</span>`:"<span class='d' style='color:var(--tx3)'>GA4 sem dados ainda</span>","","#22e4ff");
+  h+=kpi("Visitas",G?int(G.sessoes):"—",G?`<span class='d' style='color:var(--tx3)'>${int(G.carrinho)} adições ao carrinho</span>`:"","","#ff3ea5");
+  h+=kpi("Pedidos",LL?int(LL.pedidos):"—",LL?`<span class='d' style='color:var(--tx3)'>${int(LL.clientes)} clientes</span>`:"","","#7dff8a");
+  h+=kpi("Faturamento",LL?brl2(LL.receita):"—",LL&&LL.pedidos?`<span class='d' style='color:var(--tx3)'>ticket ${brl2(LL.ticket_medio)}</span>`:"","","#ffd23f");
+  h+=`</div>`;
+  const cid=G&&G.cidades&&G.cidades.length?barras(G.cidades.slice(0,6),"pessoas","cidade"):"<p class='sub'>Ainda sem visitantes.</p>";
+  const fon=G&&G.fontes&&G.fontes.length?barras(G.fontes.slice(0,6),"pessoas","fonte"):"<p class='sub'>Ainda sem visitantes.</p>";
+  const top=LL&&LL.top_produtos.length?barras(LL.top_produtos,"qtd","nome"):"<p class='sub'>Nenhuma venda ainda.</p>";
+  h+=`<div class="grid" style="margin-top:12px"><div class="card c4"><h3>De onde são</h3>${cid}</div><div class="card c4"><h3>Como chegaram</h3>${fon}</div><div class="card c4"><h3>Camisetas vendidas</h3>${top}</div></div></div>`;
+  return h}
+function telaGeral(){const L=D.loja,A=D.anuncios;let h=`<div class="grid">`+blocoLancamento();
   if(L){const s=janela(L.serie_diaria),sa=anterior(L.serie_diaria);const rec=soma(s,"receita"),ped=soma(s,"pedidos");
     const ga=A?soma(janela(A.serie_diaria),"gasto"):0,gaA=A?soma(anterior(A.serie_diaria),"gasto"):0;
     h+=kpi("Faturamento",brl(rec),delta(rec,soma(sa,"receita")),spark(s.map(x=>x.receita),"#ff3ea5"),"#ff3ea5");
